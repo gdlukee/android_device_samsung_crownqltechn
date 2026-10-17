@@ -1,2 +1,4 @@
 # Samsung fingerprint sensor device
 type fp_sensor_device, dev_type;
+
+type efs_block_device, dev_type;
