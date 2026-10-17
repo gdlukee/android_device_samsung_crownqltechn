@@ -27,6 +27,4 @@ genfscon sysfs /devices/virtual/sensors/ssc_core                                
 genfscon proc /bluetooth/sleep/btwrite                            u:object_r:proc_bluetooth_writable:s0
 genfscon proc /bluetooth/sleep/lpm                                u:object_r:proc_bluetooth_writable:s0
 
-# BCM wifi mac sysfs
-genfscon sysfs /wifi/mac_addr                                 u:object_r:vendor_sysfs_wifi:s0
-genfscon sysfs /wifi/cid                                      u:object_r:vendor_sysfs_wifi:s0
+genfscon sysfs /wifi                                                                            u:object_r:vendor_sysfs_wifi:s0

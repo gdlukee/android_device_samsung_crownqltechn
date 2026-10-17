@@ -117,10 +117,6 @@ ro.vendor.display.cabl=2
 vendor.display.disable_ext_anim=1
 vendor.display.enable_default_color_mode=1
 
-# Debug
-ro.secure=0
-ro.adb.secure=0
-
 # Fingerprint
 ro.vendor.fingerprint.type=rear
 ro.vendor.fingerprint.supports_gestures=true
