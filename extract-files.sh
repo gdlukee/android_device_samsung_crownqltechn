@@ -68,10 +68,6 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             sed -i 's/version="2.0"/version="1.0"/g' "${2}"
             ;;
-        vendor/bin/hw/android.hardware.health@2.0-service.samsung)
-            [ "$2" = "" ] && return 0
-            "${PATCHELF}" --replace-needed "libutils.so" "libutils-v30.so" "${2}"
-            ;;
         vendor/lib*/libsensorlistener.so)
             [ "$2" = "" ] && return 0
             grep -q "libshim_sensorndkbridge.so" "${2}" || "${PATCHELF}" --add-needed "libshim_sensorndkbridge.so" "${2}"
