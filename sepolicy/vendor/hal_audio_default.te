@@ -1,2 +1,5 @@
 # Audio HAL sysfs class enumeration
 allow hal_audio_default sysfs:dir { open read };
+
+# Maxim amp calibration data in /efs
+r_dir_file(hal_audio_default, mnt_vendor_file)

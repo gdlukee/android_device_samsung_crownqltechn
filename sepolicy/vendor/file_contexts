@@ -38,3 +38,8 @@
 
 # Modem SSR proxy
 /vendor/bin/pm_proxy_helper                                                                                    u:object_r:pm_proxy_exec:s0
+
+# Persistent block device (FRP)
+/dev/block/platform/soc/1d84000\.ufshc/by-name/persistent                                                      u:object_r:frp_block_device:s0
+/dev/block/bootdevice/by-name/persistent                                                                       u:object_r:frp_block_device:s0
+/dev/block/persistent                                                                                          u:object_r:frp_block_device:s0

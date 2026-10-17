@@ -99,6 +99,7 @@ service argos-daemon /system/vendor/bin/argosd
     user system
     group system radio
     disabled
+    oneshot
 
 on property:sys.boot_completed=1
     start argos-daemon

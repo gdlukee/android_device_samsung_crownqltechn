@@ -1,2 +1,0 @@
-# GPU kgsl state traversal
-allow hal_memtrack_default vendor_sysfs_kgsl:dir search;
