@@ -50,3 +50,5 @@
 /dev/block/sda6                                                                                               u:object_r:efs_block_device:s0
 
 /sys/devices/platform/soc/soc:bt_driver/rfkill(/.*)?                                                         u:object_r:sysfs_bluetooth_writable:s0
+
+/data/vendor/gatekeeper(/.*)?                                                                  u:object_r:vendor_gatekeeper_data_file:s0

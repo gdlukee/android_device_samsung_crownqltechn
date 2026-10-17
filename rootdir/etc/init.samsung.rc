@@ -57,6 +57,15 @@ on post-fs
     restorecon_recursive /dqmdbg
 
 on post-fs-data
+    mkdir /data/vendor/gatekeeper 0700 system system
+    copy /data/misc/gatekeeper/gatekeeper.0 /data/vendor/gatekeeper/gatekeeper.0
+    copy /data/misc/gatekeeper/gatekeeper.100000 /data/vendor/gatekeeper/gatekeeper.100000
+    chown system system /data/vendor/gatekeeper/gatekeeper.0
+    chown system system /data/vendor/gatekeeper/gatekeeper.100000
+    chmod 0700 /data/vendor/gatekeeper/gatekeeper.0
+    chmod 0700 /data/vendor/gatekeeper/gatekeeper.100000
+    mount none /data/vendor/gatekeeper /data/misc/gatekeeper bind
+
     #argos
     chown system system /dev/network_throughput
 
