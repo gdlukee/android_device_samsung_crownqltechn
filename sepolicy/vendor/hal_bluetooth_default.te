@@ -3,3 +3,6 @@ allow hal_bluetooth_default vendor_convergence_data_file:dir create_dir_perms;
 allow hal_bluetooth_default vendor_convergence_data_file:file create_file_perms;
 
 allow hal_bluetooth_default mnt_vendor_file:file r_file_perms;
+
+# RFKill sysfs
+allow hal_bluetooth_default sysfs_bluetooth_writable:file rw_file_perms;
