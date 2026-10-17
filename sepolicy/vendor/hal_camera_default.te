@@ -1,3 +1,7 @@
 # Samsung camera sysfs
 r_dir_file(hal_camera_default, vendor_sysfs_camera)
 allow hal_camera_default vendor_sysfs_camera_writable:file rw_file_perms;
+
+hal_client_domain(hal_camera_default, hal_graphics_allocator)
+
+get_prop(hal_camera_default, aac_drc_prop)
