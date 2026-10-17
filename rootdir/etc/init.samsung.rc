@@ -64,6 +64,7 @@ on post-fs-data
     chown system system /data/vendor/gatekeeper/gatekeeper.100000
     chmod 0700 /data/vendor/gatekeeper/gatekeeper.0
     chmod 0700 /data/vendor/gatekeeper/gatekeeper.100000
+    restorecon_recursive /data/vendor/gatekeeper
     mount none /data/vendor/gatekeeper /data/misc/gatekeeper bind
 
     #argos
