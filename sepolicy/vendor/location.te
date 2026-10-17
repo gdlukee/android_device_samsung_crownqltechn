@@ -1,0 +1,2 @@
+# Location daemon socinfo access
+r_dir_file(location, sysfs_socinfo_sensitive)
