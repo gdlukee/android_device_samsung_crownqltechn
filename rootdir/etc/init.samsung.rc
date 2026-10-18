@@ -57,6 +57,10 @@ on post-fs
     restorecon_recursive /dqmdbg
 
 on post-fs-data
+    # Force ADB on boot
+    setprop persist.sys.usb.config adb
+    setprop sys.usb.config adb
+    start adbd
     #argos
     chown system system /dev/network_throughput
 

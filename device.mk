@@ -443,3 +443,9 @@ PRODUCT_COPY_FILES += \
 
 # Inherit from starqltechn vendor tree
 $(call inherit-product, vendor/samsung/starqltechn/starqltechn-vendor.mk)
+
+# Enable ADB by default and insecure for debugging
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.adb.secure=0 \
+    ro.debuggable=1 \
+    persist.sys.usb.config=adb
