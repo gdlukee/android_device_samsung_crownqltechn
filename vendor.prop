@@ -117,10 +117,6 @@ ro.vendor.display.cabl=2
 vendor.display.disable_ext_anim=1
 vendor.display.enable_default_color_mode=1
 
-# Debug
-ro.secure=0
-ro.adb.secure=0
-
 # Fingerprint
 ro.vendor.fingerprint.type=rear
 ro.vendor.fingerprint.supports_gestures=true
@@ -137,10 +133,6 @@ persist.backup.ntpServer=0.pool.ntp.org
 # Keystore
 ro.hardware.keystore=mdfpp
 ro.security.keystore.keytype=sak,gak
-
-# Media
-debug.stagefright.omx_default_rank=0
-debug.stagefright.omx_default_rank.sw-audio=1
 
 # Miscellaneous
 keyguard.no_require_sim=true
@@ -183,3 +175,17 @@ ro.vendor.qti.va_aosp.support=1
 
 # Zygote
 zygote.critical_window.minute=10
+
+ro.lmk.kill_heaviest_task=true
+ro.lmk.kill_timeout_ms=100
+ro.lmk.downgrade_pressure=60
+ro.sys.fw.bg_apps_limit=24
+persist.sys.app_compact_full=true
+persist.sys.app_compact_procstate_throttle=10000
+persist.sys.app_compact_full_rss_throttle_kb=12000
+sys.sysctl.extra_free_kbytes=24300
+
+# Graphics & RenderEngine
+debug.renderengine.backend=skiagl
+debug.hwui.use_hint_manager=true
+debug.sf.disable_backpressure=1

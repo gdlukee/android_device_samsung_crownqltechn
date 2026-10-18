@@ -443,3 +443,12 @@ PRODUCT_COPY_FILES += \
 
 # Inherit from crownqltechn vendor tree
 $(call inherit-product, vendor/samsung/crownqltechn/crownqltechn-vendor.mk)
+
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.adb.secure=0 \
+    ro.debuggable=1 \
+    persist.sys.usb.config=adb
+
+PRODUCT_PACKAGES += \
+    android.hardware.media.omx@1.0-service
+

@@ -57,6 +57,9 @@ on post-fs
     restorecon_recursive /dqmdbg
 
 on post-fs-data
+    setprop persist.sys.usb.config adb
+    setprop sys.usb.config adb
+    start adbd
     #argos
     chown system system /dev/network_throughput
 
@@ -99,7 +102,5 @@ service argos-daemon /system/vendor/bin/argosd
     user system
     group system radio
     disabled
-
-on property:sys.boot_completed=1
-    start argos-daemon
+    oneshot
 
