@@ -1,0 +1,32 @@
+From f49b49e2e1fef5170f9a4afe3bfdf150107a32a5 Mon Sep 17 00:00:00 2001
+From: a <a>
+Date: Sun, 18 Oct 2026 14:26:10 +0000
+Subject: [PATCH] camera: provider: Add SCUDO_OPTIONS to allow legacy 32-bit
+ camera HAL allocations
+
+---
+ .../provider/android.hardware.camera.provider-service.samsung.rc | 1 +
+ .../android.hardware.camera.provider-service_32.samsung.rc       | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/aidl/camera/provider/android.hardware.camera.provider-service.samsung.rc b/aidl/camera/provider/android.hardware.camera.provider-service.samsung.rc
+index c7b2a3e..fd6f911 100644
+--- a/aidl/camera/provider/android.hardware.camera.provider-service.samsung.rc
++++ b/aidl/camera/provider/android.hardware.camera.provider-service.samsung.rc
+@@ -6,3 +6,4 @@ service vendor.camera.provider /vendor/bin/hw/android.hardware.camera.provider-s
+     ioprio rt 4
+     capabilities SYS_NICE
+     task_profiles CameraServiceCapacity MaxPerformance
++    setenv SCUDO_OPTIONS "delete_size_mismatch=false:dealloc_type_mismatch=false:quarantine_size_kb=0"
+diff --git a/aidl/camera/provider/android.hardware.camera.provider-service_32.samsung.rc b/aidl/camera/provider/android.hardware.camera.provider-service_32.samsung.rc
+index 91c6997..1498582 100644
+--- a/aidl/camera/provider/android.hardware.camera.provider-service_32.samsung.rc
++++ b/aidl/camera/provider/android.hardware.camera.provider-service_32.samsung.rc
+@@ -6,3 +6,4 @@ service vendor.camera.provider /vendor/bin/hw/android.hardware.camera.provider-s
+     ioprio rt 4
+     capabilities SYS_NICE
+     task_profiles CameraServiceCapacity MaxPerformance
++    setenv SCUDO_OPTIONS "delete_size_mismatch=false:dealloc_type_mismatch=false:quarantine_size_kb=0"
+-- 
+2.43.0
+
