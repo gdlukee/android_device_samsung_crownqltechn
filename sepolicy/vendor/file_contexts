@@ -51,6 +51,11 @@
 /dev/block/bootdevice/by-name/sec_efs                                                                         u:object_r:efs_block_device:s0
 /dev/block/sda6                                                                                               u:object_r:efs_block_device:s0
 
+# DQMDBG block device
+/dev/block/platform/soc/1d84000\.ufshc/by-name/dqmdbg                                                         u:object_r:dqmdbg_block_device:s0
+/dev/block/bootdevice/by-name/dqmdbg                                                                          u:object_r:dqmdbg_block_device:s0
+/dev/block/sda14                                                                                              u:object_r:dqmdbg_block_device:s0
+
 # Bluetooth RFKill
 /sys/devices/platform/soc/soc:bt_driver/rfkill(/.*)?                                                         u:object_r:sysfs_bluetooth_writable:s0
 

@@ -3,3 +3,6 @@ type fp_sensor_device, dev_type;
 
 # EFS block device
 type efs_block_device, dev_type;
+
+# DQMDBG block device
+type dqmdbg_block_device, dev_type;

@@ -1,2 +1,5 @@
 # efs fsck
 allow fsck efs_block_device:blk_file rw_file_perms;
+
+# dqmdbg fsck
+allow fsck dqmdbg_block_device:blk_file rw_file_perms;

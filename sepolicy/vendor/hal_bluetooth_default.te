@@ -6,3 +6,8 @@ allow hal_bluetooth_default mnt_vendor_file:file r_file_perms;
 
 # RFKill sysfs
 allow hal_bluetooth_default sysfs_bluetooth_writable:file rw_file_perms;
+allow hal_bluetooth_default sysfs:file rw_file_perms;
+
+# Bluetooth properties
+set_prop(hal_bluetooth_default, vendor_bluetooth_prop)
+dontaudit hal_bluetooth_default system_prop:property_service set;
