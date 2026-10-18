@@ -1,0 +1,57 @@
+diff --git a/packages/SystemUI/src/com/android/systemui/screenrecord/ScreenMediaRecorder.java b/packages/SystemUI/src/com/android/systemui/screenrecord/ScreenMediaRecorder.java
+index 3d0cabd71160..a14f893e7e56 100644
+--- a/packages/SystemUI/src/com/android/systemui/screenrecord/ScreenMediaRecorder.java
++++ b/packages/SystemUI/src/com/android/systemui/screenrecord/ScreenMediaRecorder.java
+@@ -181,16 +181,30 @@ public class ScreenMediaRecorder extends MediaProjection.Callback {
+         long maxFilesize = mLongerDuration ? MAX_FILESIZE_BYTES_LONGER : MAX_FILESIZE_BYTES;
+         if (!mHEVC) {
+             mMediaRecorder.setVideoEncoder(MediaRecorder.VideoEncoder.H264);
+-            mMediaRecorder.setVideoEncodingProfileLevel(
+-                    MediaCodecInfo.CodecProfileLevel.AVCProfileMain,
+-                    mLowQuality ? MediaCodecInfo.CodecProfileLevel.AVCLevel32
+-                    : getAvcProfileLevelCodeByName(mAvcProfileLevel));
++            int avcLevel = getAvcProfileLevelCodeByName(mAvcProfileLevel);
++            if (width > 1920 || height > 1920) {
++                avcLevel = MediaCodecInfo.CodecProfileLevel.AVCLevel52;
++            }
++            try {
++                mMediaRecorder.setVideoEncodingProfileLevel(
++                        MediaCodecInfo.CodecProfileLevel.AVCProfileMain,
++                        mLowQuality ? MediaCodecInfo.CodecProfileLevel.AVCLevel32 : avcLevel);
++            } catch (Exception e) {
++                Log.w(TAG, "Failed to set AVC profile/level, using encoder defaults", e);
++            }
+         } else {
+             mMediaRecorder.setVideoEncoder(MediaRecorder.VideoEncoder.HEVC);
+-            mMediaRecorder.setVideoEncodingProfileLevel(
+-                    MediaCodecInfo.CodecProfileLevel.HEVCProfileMain,
+-                    mLowQuality ? MediaCodecInfo.CodecProfileLevel.HEVCHighTierLevel31
+-                    : MediaCodecInfo.CodecProfileLevel.HEVCHighTierLevel41);
++            int hevcLevel = MediaCodecInfo.CodecProfileLevel.HEVCHighTierLevel41;
++            if (width > 1920 || height > 1920) {
++                hevcLevel = MediaCodecInfo.CodecProfileLevel.HEVCHighTierLevel52;
++            }
++            try {
++                mMediaRecorder.setVideoEncodingProfileLevel(
++                        MediaCodecInfo.CodecProfileLevel.HEVCProfileMain,
++                        mLowQuality ? MediaCodecInfo.CodecProfileLevel.HEVCHighTierLevel31 : hevcLevel);
++            } catch (Exception e) {
++                Log.w(TAG, "Failed to set HEVC profile/level, using encoder defaults", e);
++            }
+         }
+         mMediaRecorder.setVideoSize(width, height);
+         mMediaRecorder.setVideoFrameRate(refreshRate);
+@@ -246,8 +260,12 @@ public class ScreenMediaRecorder extends MediaProjection.Callback {
+             case "3.2": return MediaCodecInfo.CodecProfileLevel.AVCLevel32;
+             case "4": return MediaCodecInfo.CodecProfileLevel.AVCLevel4;
+             case "4.1": return MediaCodecInfo.CodecProfileLevel.AVCLevel41;
+-            default:
+             case "4.2": return MediaCodecInfo.CodecProfileLevel.AVCLevel42;
++            case "5": return MediaCodecInfo.CodecProfileLevel.AVCLevel5;
++            case "5.1": return MediaCodecInfo.CodecProfileLevel.AVCLevel51;
++            case "5.2":
++            default:
++                return MediaCodecInfo.CodecProfileLevel.AVCLevel52;
+         }
+     }
+ 
