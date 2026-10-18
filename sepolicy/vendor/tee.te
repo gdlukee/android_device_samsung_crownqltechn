@@ -1,7 +1,7 @@
 allow tee vendor_gatekeeper_data_file:dir create_dir_perms;
 allow tee vendor_gatekeeper_data_file:file create_file_perms;
 
-allow tee mnt_vendor_file:file r_file_perms;
+r_dir_file(tee, mnt_vendor_file)
 
 set_prop(tee, vendor_tee_listener_prop)
 
