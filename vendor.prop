@@ -134,10 +134,6 @@ persist.backup.ntpServer=0.pool.ntp.org
 ro.hardware.keystore=mdfpp
 ro.security.keystore.keytype=sak,gak
 
-# Media
-debug.stagefright.omx_default_rank=0
-debug.stagefright.omx_default_rank.sw-audio=1
-
 # Miscellaneous
 keyguard.no_require_sim=true
 qemu.hw.mainkeys=0
