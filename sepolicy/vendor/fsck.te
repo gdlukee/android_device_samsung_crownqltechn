@@ -2,4 +2,6 @@ allow fsck efs_block_device:blk_file rw_file_perms;
 
 allow fsck dqmdbg_block_device:blk_file rw_file_perms;
 
+allow fsck persist_block_device:blk_file rw_file_perms;
+
 dontaudit fsck self:capability kill;
