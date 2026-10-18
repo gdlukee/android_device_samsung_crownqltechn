@@ -2,3 +2,7 @@
 allow qti_init_shell sysfs:file setattr;
 allow qti_init_shell sysfs_devfreq:file setattr;
 allow qti_init_shell sysfs_devices_system_cpu:file setattr;
+
+# Suppress harmless property read denials
+dontaudit qti_init_shell default_prop:file r_file_perms;
+dontaudit qti_init_shell init_service_status_private_prop:file r_file_perms;
