@@ -182,6 +182,14 @@ zygote.critical_window.minute=10
 
 ro.lmk.kill_heaviest_task=true
 ro.lmk.kill_timeout_ms=100
+ro.lmk.downgrade_pressure=60
 ro.sys.fw.bg_apps_limit=24
 persist.sys.app_compact_full=true
+persist.sys.app_compact_procstate_throttle=10000
+persist.sys.app_compact_full_rss_throttle_kb=12000
 sys.sysctl.extra_free_kbytes=24300
+
+# Graphics & RenderEngine
+debug.renderengine.backend=skiagl
+debug.hwui.use_hint_manager=true
+debug.sf.disable_backpressure=1
