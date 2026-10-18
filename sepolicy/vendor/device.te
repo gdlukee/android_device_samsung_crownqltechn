@@ -2,3 +2,5 @@
 type fp_sensor_device, dev_type;
 
 type efs_block_device, dev_type;
+
+type dqmdbg_block_device, dev_type;
