@@ -449,3 +449,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.adb.secure=0 \
     ro.debuggable=1 \
     persist.sys.usb.config=adb
+
+# Media (OMX service for hardware video encoding/screen recording)
+PRODUCT_PACKAGES += \
+    android.hardware.media.omx@1.0-service
+
