@@ -27,8 +27,10 @@
 #
 #
 on boot
-# SSWAP
+# ZRAM and memory tuning
+    write /sys/block/zram0/comp_algorithm lz4
     write /proc/sys/vm/swappiness 160
+    write /proc/sys/vm/vfs_cache_pressure 100
 
 #Samsung Members logging
     setprop persist.vendor.members.cp_sup on
