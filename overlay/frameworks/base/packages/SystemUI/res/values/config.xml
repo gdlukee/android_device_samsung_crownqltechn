@@ -32,4 +32,6 @@
      <!-- Should we vibrate on an icon animation of the shelf. This should only be active if the
           vibrator is capable of subtle vibrations -->
      <bool name="config_vibrateOnIconAnimation">true</bool>
+    <!-- Set AVC profile level to 5.2 for WQHD+ (1440x2960) recording -->
+    <string name="config_screenRecorderAVCProfileLevel" translatable="false">5.2</string>
 </resources>

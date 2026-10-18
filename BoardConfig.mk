@@ -53,9 +53,10 @@ BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_RAMDISK_OFFSET := 0x02000000
 BOARD_KERNEL_TAGS_OFFSET     := 0x01e00000
 
-BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_KERNEL_RAMDISK_OFFSET)
-BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
-BOARD_MKBOOTIMG_ARGS := --kernel_offset $(BOARD_KERNEL_OFFSET)
+BOARD_MKBOOTIMG_ARGS := --kernel_offset $(BOARD_KERNEL_OFFSET) --ramdisk_offset $(BOARD_KERNEL_RAMDISK_OFFSET) --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
+
+# Camera
+TARGET_USES_YCRCB_VENUS_CAMERA_PREVIEW := true
 
 # Display
 TARGET_SCREEN_DENSITY := 480
@@ -74,13 +75,17 @@ MAX_EGL_CACHE_SIZE := 2048*1024
 
 # Kernel
 BOARD_KERNEL_CMDLINE := console=null androidboot.hardware=qcom video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 ehci-hcd.park=3 lpm_levels.sleep_disabled=1 service_locator.enable=1 swiotlb=2048 androidboot.configfs=true androidboot.usbcontroller=a600000.dwc3 firmware_class.path=/vendor/firmware_mnt/image loop.max_part=7
-BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/1d84000.ufshc
-BOARD_KERNEL_CMDLINE += androidboot.init_fatal_reboot_target=recovery
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 KERNEL_SUPPORTS_LLVM_TOOLS := true
 TARGET_KERNEL_CONFIG := sdm845_defconfig crownqlte_chn.config
 TARGET_KERNEL_SOURCE := kernel/samsung/sdm845
+
+# Camera
+SOONG_CONFIG_NAMESPACES += samsungCameraVars
+SOONG_CONFIG_samsungCameraVars += \
+    needs_sec_reserved_field
+SOONG_CONFIG_samsungCameraVars_needs_sec_reserved_field := true
 
 # Manifest
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \

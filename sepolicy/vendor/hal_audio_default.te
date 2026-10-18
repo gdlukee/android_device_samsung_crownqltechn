@@ -1,2 +1,9 @@
 # Audio HAL sysfs class enumeration
 allow hal_audio_default sysfs:dir { open read };
+
+# Maxim amp calibration data in /efs
+r_dir_file(hal_audio_default, mnt_vendor_file)
+
+# Radio properties (call state / in-call audio routing)
+get_prop(hal_audio_default, vendor_radio_prop)
+dontaudit hal_audio_default default_prop:file r_file_perms;

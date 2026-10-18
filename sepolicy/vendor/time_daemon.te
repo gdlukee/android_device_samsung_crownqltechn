@@ -1,0 +1,3 @@
+# Suppress harmless procfs probe denials
+dontaudit time_daemon timeservice_app:dir search;
+dontaudit time_daemon timeservice_app:file r_file_perms;
