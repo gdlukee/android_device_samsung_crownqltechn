@@ -9,4 +9,4 @@ r_dir_file(tee, mnt_vendor_file)
 set_prop(tee, vendor_tee_listener_prop)
 
 # Suppress harmless early core gatekeeper probe before bind mount
-dontaudit tee gatekeeper_data_file:dir { read open search };
+dontaudit tee gatekeeper_data_file:dir { read open search getattr };

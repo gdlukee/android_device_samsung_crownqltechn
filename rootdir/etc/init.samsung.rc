@@ -58,6 +58,7 @@ on post-fs
 
 on post-fs-data
     # Gatekeeper vendor storage
+    mkdir /data/misc/gatekeeper 0700 system system
     mkdir /data/vendor/gatekeeper 0700 system system
     copy /data/misc/gatekeeper/gatekeeper.0 /data/vendor/gatekeeper/gatekeeper.0
     copy /data/misc/gatekeeper/gatekeeper.100000 /data/vendor/gatekeeper/gatekeeper.100000

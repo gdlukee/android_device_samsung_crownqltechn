@@ -1,5 +1,5 @@
 # init extras (service sockets, efs mount, firmware)
-allow init socket_device:sock_file { create setattr };
+allow init socket_device:sock_file { create setattr unlink };
 allow init efs_file:dir mounton;
 
 # Allow init to mount vendor partitions from fstab
@@ -8,7 +8,12 @@ allow init firmware_file:dir { mounton r_dir_perms };
 allow init firmware_file:file getattr;
 allow init firmware_file:filesystem { mount getattr };
 allow init mnt_vendor_file:dir mounton;
+allow init mnt_vendor_file:filesystem { mount getattr };
+allow init persist_block_device:blk_file rw_file_perms;
+allow init dsp_block_device:blk_file r_file_perms;
 
-# Allow init to bind mount gatekeeper storage
+# Allow init to manage vendor gatekeeper storage and bind mount
+allow init vendor_gatekeeper_data_file:dir { create_dir_perms mounton };
+allow init vendor_gatekeeper_data_file:file create_file_perms;
 allow init gatekeeper_data_file:dir { r_dir_perms mounton };
 allow init gatekeeper_data_file:file r_file_perms;
