@@ -1,2 +1,2 @@
-get_prop(hal_gnss_qti, radio_prop)
+dontaudit hal_gnss_qti radio_prop:file r_file_perms;
 dontaudit hal_gnss_qti default_prop:file r_file_perms;
