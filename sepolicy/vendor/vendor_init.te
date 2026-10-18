@@ -12,6 +12,6 @@ allow vendor_init cgroup:file getattr;
 
 # Suppress harmless property and core dir denials
 dontaudit vendor_init { system_data_file tombstone_data_file }:dir { r_dir_perms setattr };
-dontaudit vendor_init { default_prop init_service_status_private_prop persist_debug_prop vts_status_prop }:file r_file_perms;
+dontaudit vendor_init { default_prop persist_debug_prop vts_status_prop }:file r_file_perms;
 dontaudit vendor_init build_prop:property_service set;
 dontaudit vendor_init userdebug_or_eng_prop:property_service set;
