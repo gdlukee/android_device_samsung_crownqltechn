@@ -1,0 +1,2 @@
+dontaudit time_daemon timeservice_app:dir search;
+dontaudit time_daemon timeservice_app:file r_file_perms;

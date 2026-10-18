@@ -2,3 +2,4 @@
 allow init socket_device:sock_file { create setattr };
 allow init efs_file:dir mounton;
 allow init firmware_file:file getattr;
+allow init firmware_file:filesystem getattr;
