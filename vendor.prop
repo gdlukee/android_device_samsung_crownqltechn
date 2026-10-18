@@ -179,3 +179,10 @@ ro.vendor.qti.va_aosp.support=1
 
 # Zygote
 zygote.critical_window.minute=10
+
+# Memory Management & LMKD (4GB RAM optimizations)
+ro.lmk.kill_heaviest_task=true
+ro.lmk.kill_timeout_ms=100
+ro.sys.fw.bg_apps_limit=24
+persist.sys.app_compact_full=true
+sys.sysctl.extra_free_kbytes=24300
