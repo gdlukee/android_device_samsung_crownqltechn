@@ -80,6 +80,12 @@ KERNEL_SUPPORTS_LLVM_TOOLS := true
 TARGET_KERNEL_CONFIG := sdm845_defconfig starqlte_chn.config
 TARGET_KERNEL_SOURCE := kernel/samsung/sdm845
 
+# Camera
+SOONG_CONFIG_NAMESPACES += samsungCameraVars
+SOONG_CONFIG_samsungCameraVars += \
+    needs_sec_reserved_field
+SOONG_CONFIG_samsungCameraVars_needs_sec_reserved_field := true
+
 # Manifest
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
     $(DEVICE_PATH)/framework_compatibility_matrix.xml \

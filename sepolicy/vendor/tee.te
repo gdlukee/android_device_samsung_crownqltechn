@@ -1,3 +1,10 @@
+typeattribute tee data_between_core_and_vendor_violators;
+
+# Allow qseecomd to access /data/misc/gatekeeper for Samsung MDFPP TA in TrustZone
+allow tee system_data_file:dir r_dir_perms;
+allow tee gatekeeper_data_file:dir create_dir_perms;
+allow tee gatekeeper_data_file:file create_file_perms;
+
 # qseecomd reads Gatekeeper data (Samsung mdfpp TA via /data/vendor fallback)
 allow tee vendor_gatekeeper_data_file:dir create_dir_perms;
 allow tee vendor_gatekeeper_data_file:file create_file_perms;
@@ -7,6 +14,3 @@ r_dir_file(tee, mnt_vendor_file)
 
 # Properties (TEE listener status)
 set_prop(tee, vendor_tee_listener_prop)
-
-# Suppress harmless early core gatekeeper probe before bind mount
-dontaudit tee gatekeeper_data_file:dir { read open search getattr };
