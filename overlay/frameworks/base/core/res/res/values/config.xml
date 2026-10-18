@@ -968,4 +968,7 @@
          tts, etc. dialogs. -->
     <string name="config_appsNotReportingCrashes">com.google.android.tts</string>
 
+    <!-- Number of physical SIM slots on the device -->
+    <integer name="config_num_physical_slots">2</integer>
+
 </resources>
