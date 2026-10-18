@@ -33,8 +33,6 @@
 /dev/sec-nfc                                                                                                  u:object_r:nfc_device:s0
 
 # Trustonic TEE daemons
-/vendor/bin/hw/vendor\.trustonic\.tee@1\.0-service                                                             u:object_r:trustonic_tee_exec:s0
-/vendor/bin/hw/vendor\.trustonic\.teeregistry@1\.0-service                                                     u:object_r:trustonic_teeregistry_exec:s0
 
 # Modem SSR proxy
 /vendor/bin/pm_proxy_helper                                                                                    u:object_r:pm_proxy_exec:s0
