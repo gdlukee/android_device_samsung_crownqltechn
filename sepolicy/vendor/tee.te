@@ -7,3 +7,6 @@ allow tee mnt_vendor_file:file r_file_perms;
 
 # Properties (TEE listener status)
 set_prop(tee, vendor_tee_listener_prop)
+
+# Suppress harmless early core gatekeeper probe before bind mount
+dontaudit tee gatekeeper_data_file:dir { read open search };
