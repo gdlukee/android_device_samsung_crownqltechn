@@ -15,3 +15,10 @@ ro.cmc.version=2.0
 
 # Wi-Fi Direct
 wifi.direct.interface=p2p-dev-wlan0
+
+# Bluetooth
+ro.bt.bdaddr_path=/efs/bluetooth/bt_addr
+
+# Telephony / Multi-SIM (DSDS)
+persist.radio.multisim.config=dsds
+ro.telephony.sim.count=2
