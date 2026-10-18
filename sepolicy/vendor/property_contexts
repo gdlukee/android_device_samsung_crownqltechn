@@ -4,3 +4,6 @@ ro.vendor.sec.radio.                             u:object_r:vendor_radio_prop:s0
 vendor.calls.                                    u:object_r:vendor_radio_prop:s0
 vendor.sys.qseecomd.enable                       u:object_r:vendor_tee_listener_prop:s0
 vendor.bluetooth_fw_ver                          u:object_r:vendor_bluetooth_prop:s0
+audio.sys.noisy.broadcast.delay                  u:object_r:vendor_audio_prop:s0
+persist.audio.fluence.                           u:object_r:vendor_audio_prop:s0
+persist.camera.caldata.trace                     u:object_r:vendor_camera_prop:s0

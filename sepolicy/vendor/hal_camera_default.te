@@ -7,8 +7,10 @@ hal_client_domain(hal_camera_default, hal_graphics_allocator)
 
 # Dynamic Range Control audio property
 get_prop(hal_camera_default, aac_drc_prop)
+set_prop(hal_camera_default, vendor_camera_prop)
 
 # Suppress harmless property denials
+dontaudit hal_camera_default vendor_wifi_version:file r_file_perms;
 dontaudit hal_camera_default system_prop:property_service set;
 dontaudit hal_camera_default vold_prop:file r_file_perms;
 dontaudit hal_camera_default vold_config_prop:file r_file_perms;

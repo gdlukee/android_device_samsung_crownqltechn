@@ -61,3 +61,8 @@
 
 # Gatekeeper vendor storage
 /data/vendor/gatekeeper(/.*)?                                                                  u:object_r:vendor_gatekeeper_data_file:s0
+
+# Camera snap utility & cache
+/vendor/bin/snap_utility_64                                                                    u:object_r:vendor_snap_utility_exec:s0
+/vendor/bin/snap_utility_32                                                                    u:object_r:vendor_snap_utility_exec:s0
+/data/vendor/snap(/.*)?                                                                        u:object_r:vendor_snap_data_file:s0

@@ -11,4 +11,6 @@ allow macloader vendor_convergence_data_file:dir create_dir_perms;
 allow macloader vendor_convergence_data_file:file create_file_perms;
 
 allow macloader vendor_sysfs_wifi:file rw_file_perms;
+r_dir_file(macloader, vendor_sysfs_wifi)
 allow macloader sysfs:file rw_file_perms;
+r_dir_file(macloader, sysfs_net)
