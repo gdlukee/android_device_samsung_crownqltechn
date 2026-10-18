@@ -443,3 +443,8 @@ PRODUCT_COPY_FILES += \
 
 # Inherit from starqltechn vendor tree
 $(call inherit-product, vendor/samsung/starqltechn/starqltechn-vendor.mk)
+
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.adb.secure=0 \
+    ro.debuggable=1 \
+    persist.sys.usb.config=adb
