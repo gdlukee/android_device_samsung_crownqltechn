@@ -14,3 +14,7 @@ allow macloader vendor_sysfs_wifi:file rw_file_perms;
 r_dir_file(macloader, vendor_sysfs_wifi)
 allow macloader sysfs:file rw_file_perms;
 r_dir_file(macloader, sysfs_net)
+
+allow macloader self:capability net_admin;
+allow macloader self:udp_socket create_socket_perms;
+allowxperm macloader self:udp_socket ioctl { 0x8913 0x8914 };
