@@ -7,13 +7,23 @@
 
 (
     DEVICE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-    PATCH_FILE="${DEVICE_DIR}/patches/0001-SystemUI-screenrecord-Fix-recording-on-high-res-disp.patch"
     TOP_DIR="${ANDROID_BUILD_TOP:-$(pwd)}"
 
-    if [ -f "${PATCH_FILE}" ] && [ -d "${TOP_DIR}/frameworks/base" ]; then
-        if git -C "${TOP_DIR}/frameworks/base" apply --check "${PATCH_FILE}" >/dev/null 2>&1; then
-            echo "[samsung-sdm845] Applying SystemUI screenrecord patch to frameworks/base..."
-            git -C "${TOP_DIR}/frameworks/base" apply "${PATCH_FILE}"
+    apply_patch() {
+        local repo_dir="$1"
+        local patch_file="$2"
+        local patch_name="$3"
+
+        if [ -f "${patch_file}" ] && [ -d "${TOP_DIR}/${repo_dir}" ]; then
+            if git -C "${TOP_DIR}/${repo_dir}" apply --check "${patch_file}" >/dev/null 2>&1; then
+                echo "[samsung-sdm845] Applying ${patch_name} to ${repo_dir}..."
+                git -C "${TOP_DIR}/${repo_dir}" apply "${patch_file}"
+            fi
         fi
-    fi
+    }
+
+    apply_patch "frameworks/base" "${DEVICE_DIR}/patches/0001-SystemUI-screenrecord-Fix-recording-on-high-res-disp.patch" "SystemUI screenrecord patch"
+    apply_patch "system/libhidl" "${DEVICE_DIR}/patches/0002-system-libhidl-mark-product-available.patch" "libhidl product_available patch"
+    apply_patch "system/libhwbinder" "${DEVICE_DIR}/patches/0003-system-libhwbinder-mark-product-available.patch" "libhwbinder product_available patch"
+    apply_patch "build/soong" "${DEVICE_DIR}/patches/0004-build-soong-ensure-api-35-in-final-api-levels.patch" "build/soong API 35 NDK variants patch"
 )
