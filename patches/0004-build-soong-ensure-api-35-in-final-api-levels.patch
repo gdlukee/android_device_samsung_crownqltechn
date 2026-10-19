@@ -1,0 +1,29 @@
+From 866e4a3b171c667e42d7620ebcc525d8481ff1f0 Mon Sep 17 00:00:00 2001
+From: a <a>
+Date: Mon, 19 Oct 2026 22:11:00 +0000
+Subject: [PATCH] config: ensure API 35 is included in FinalApiLevels for NDK variants
+
+Change-Id: I24bc8b5c9284910ea09282947474a00cb39d7391
+---
+ android/config.go | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/android/config.go b/android/config.go
+index 229bb1e68..cfccd638d 100644
+--- a/android/config.go
++++ b/android/config.go
+@@ -1037,7 +1037,11 @@ func (c *config) MinSupportedSdkVersion() ApiLevel {
+ 
+ func (c *config) FinalApiLevels() []ApiLevel {
+ 	var levels []ApiLevel
+-	for i := 1; i <= c.PlatformSdkVersion().FinalOrFutureInt(); i++ {
++	maxLevel := c.PlatformSdkVersion().FinalOrFutureInt()
++	if maxLevel < 35 {
++		maxLevel = 35
++	}
++	for i := 1; i <= maxLevel; i++ {
+ 		levels = append(levels, uncheckedFinalApiLevel(i))
+ 	}
+ 	return levels
+-- 
+2.43.0
