@@ -89,8 +89,6 @@ vendor/etc/audconf/OPEN/Speaker_cal.acdb
 vendor/etc/audconf/OPEN/workspaceFile.qwsp
 
 # Audio-Hardware
-vendor/bin/hw/android.hardware.audio@2.0-service
-vendor/etc/init/android.hardware.audio@2.0-service.rc
 vendor/lib/android.hardware.audio.common-util.so
 vendor/lib/android.hardware.audio.common@2.0-util.so
 vendor/lib/android.hardware.audio.common@4.0-util.so
@@ -151,7 +149,6 @@ product/lib/com.quicinc.cne.api@1.1.so
 product/lib/com.quicinc.cne.constants@1.0.so
 product/lib/com.quicinc.cne.constants@2.0.so
 product/lib/com.quicinc.cne.constants@2.1.so
-product/lib/vendor.qti.data.factory@1.0.so
 product/lib/vendor.qti.hardware.data.connection@1.0.so;MODULE_SUFFIX=_product
 product/lib/vendor.qti.hardware.data.connection@1.1.so;MODULE_SUFFIX=_product
 product/lib/vendor.qti.hardware.data.dynamicdds@1.0.so;MODULE_SUFFIX=_product
@@ -161,7 +158,6 @@ product/lib64/com.quicinc.cne.api@1.1.so
 product/lib64/com.quicinc.cne.constants@1.0.so
 product/lib64/com.quicinc.cne.constants@2.0.so
 product/lib64/com.quicinc.cne.constants@2.1.so
-product/lib64/vendor.qti.data.factory@1.0.so
 product/lib64/vendor.qti.hardware.data.connection@1.0.so;MODULE_SUFFIX=_product
 product/lib64/vendor.qti.hardware.data.connection@1.1.so;MODULE_SUFFIX=_product
 product/lib64/vendor.qti.hardware.data.dynamicdds@1.0.so;MODULE_SUFFIX=_product
