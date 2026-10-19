@@ -647,13 +647,11 @@ vendor/firmware/ipa_fws.mdt
 vendor/bin/hw/android.hardware.keymaster@3.0-service
 vendor/etc/init/android.hardware.keymaster@3.0-service.rc
 vendor/lib/hw/android.hardware.keymaster@3.0-impl.so
-vendor/lib/libkeymaster3device.so
 vendor/lib/libskeymaster3device.so
 vendor/lib/libspcom.so
 vendor/lib64/hw/android.hardware.keymaster@3.0-impl.so
 vendor/lib64/hw/keystore.mdfpp.so
 vendor/lib64/libkeymaster2_mdfpp.so
-vendor/lib64/libkeymaster3device.so
 vendor/lib64/libkeymaster_helper_vendor.so
 vendor/lib64/libskeymaster3device.so
 vendor/lib64/libspcom.so
@@ -1288,7 +1286,6 @@ vendor/lib/libpredeflicker_native.so
 vendor/lib/libprofileparamstorage.so
 vendor/lib/libqcbor.so
 vendor/lib/libqdma.so
-vendor/lib/libqti_vndfwk_detect.so
 vendor/lib/librecordalive.so
 vendor/lib/libsaiv_BeautySolutionVideo.so
 vendor/lib/libsaped.so
@@ -1338,7 +1335,6 @@ vendor/lib/libsomxwmv8d.so
 vendor/lib/libspictrl.so
 vendor/lib/libspiris.so
 vendor/lib/libstagefright_bufferqueue_helper_vendor.so
-vendor/lib/libstagefright_flacdec.so
 vendor/lib/libstagefright_omx_vendor.so
 vendor/lib/libstagefright_soft_aacdec.so
 vendor/lib/libstagefright_soft_aacenc.so
@@ -1374,7 +1370,6 @@ vendor/lib/libuniplugin.so
 vendor/lib/libvicom.so
 vendor/lib/libvideobeauty_interface.so
 vendor/lib/libvkmanager_vendor.so
-vendor/lib/libvndfwk_detect_jni.qti.so
 vendor/lib/libvndsecril-client.so
 vendor/lib/soundfx/libgearvr.so
 vendor/lib/soundfx/libmysound.so
@@ -1428,7 +1423,6 @@ vendor/lib64/libnanopb.so
 vendor/lib64/libpassese.so
 vendor/lib64/libprofileparamstorage.so
 vendor/lib64/libqcbor.so
-vendor/lib64/libqti_vndfwk_detect.so
 vendor/lib64/libreffeature.so
 vendor/lib64/libsaiv_BeautySolutionVideo.so
 vendor/lib64/libsaped.so
@@ -1486,7 +1480,6 @@ vendor/lib64/libuniplugin.so
 vendor/lib64/libvideobeauty_interface.so
 vendor/lib64/libvkmanager_vendor.so
 vendor/lib64/libvkservice.so
-vendor/lib64/libvndfwk_detect_jni.qti.so
 vendor/lib64/libvndsecril-client.so
 vendor/lib64/soundfx/libgearvr.so
 vendor/lib64/soundfx/libmysound.so
