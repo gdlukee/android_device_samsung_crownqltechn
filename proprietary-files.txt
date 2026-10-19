@@ -1288,8 +1288,6 @@ vendor/lib/libmmparser_lite_proprietary.so
 vendor/lib/libmmrtpdecoder_proprietary.so
 vendor/lib/libmmrtpencoder_proprietary.so
 vendor/lib/libopus.so
-vendor/lib/libpa.so
-vendor/lib/libpadm.so
 vendor/lib/libpassese.so
 vendor/lib/libpredeflicker_native.so
 vendor/lib/libprofileparamstorage.so
@@ -1436,8 +1434,6 @@ vendor/lib64/libmdmimgload.so
 vendor/lib64/libmfhdr_interface.so
 vendor/lib64/libmmparser_lite_proprietary.so
 vendor/lib64/libnanopb.so
-vendor/lib64/libpa.so
-vendor/lib64/libpadm.so
 vendor/lib64/libpassese.so
 vendor/lib64/libprofileparamstorage.so
 vendor/lib64/libqcbor.so
@@ -1494,7 +1490,6 @@ vendor/lib64/libstr_preview_core.so
 vendor/lib64/libsxqk.so
 vendor/lib64/libsynaFpSensorTestNwd.so
 vendor/lib64/libtzcom.so
-vendor/lib64/libucsengine.so
 vendor/lib64/libuniapi.so
 vendor/lib64/libuniplugin.so
 vendor/lib64/libvideobeauty_interface.so
