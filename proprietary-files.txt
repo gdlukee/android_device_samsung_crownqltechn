@@ -1157,7 +1157,6 @@ vendor/bin/loadalgo
 vendor/bin/mdm_helper
 vendor/bin/mdm_helper_proxy
 vendor/bin/pm_proxy_helper
-vendor/bin/ppd
 vendor/bin/pvclicense_sample
 vendor/bin/qdcmss
 vendor/bin/qseecom_sample_client
