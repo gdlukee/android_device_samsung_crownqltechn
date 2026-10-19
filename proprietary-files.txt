@@ -106,10 +106,6 @@ vendor/lib/hw/android.hardware.audio@5.0-impl.so
 vendor/lib/hw/audio.primary.sdm845.so
 vendor/lib/hw/audio.sec_primary.default.so
 vendor/lib/hw/vendor.samsung.hardware.audio@1.0-impl.so
-vendor/lib/soundfx/libqcompostprocbundle.so
-vendor/lib/soundfx/libqcomvisualizer.so
-vendor/lib/soundfx/libqcomvoiceprocessing.so
-vendor/lib/soundfx/libvolumelistener.so
 vendor/lib/vendor.qti.hardware.audiohalext@1.0.so
 vendor/lib/vendor.samsung.hardware.audio@1.0.so
 vendor/lib64/android.hardware.audio.common-util.so
@@ -124,10 +120,6 @@ vendor/lib64/hw/android.hardware.audio@4.0-impl.so
 vendor/lib64/hw/android.hardware.audio@5.0-impl.so
 vendor/lib64/hw/audio.sec_primary.default.so
 vendor/lib64/hw/vendor.samsung.hardware.audio@1.0-impl.so
-vendor/lib64/soundfx/libqcompostprocbundle.so
-vendor/lib64/soundfx/libqcomvisualizer.so
-vendor/lib64/soundfx/libqcomvoiceprocessing.so
-vendor/lib64/soundfx/libvolumelistener.so
 vendor/lib64/vendor.samsung.hardware.audio@1.0.so
 
 # Bluetooth
@@ -417,30 +409,18 @@ vendor/lib64/mediadrm/libdrmclearkeyplugin.so
 # Display-Hardware
 vendor/bin/hw/android.hardware.graphics.composer@2.3-service
 vendor/bin/hw/android.hardware.memtrack@1.0-service
-vendor/bin/hw/vendor.qti.hardware.display.allocator@1.0-service
 vendor/etc/init/android.hardware.graphics.composer@2.3-service.rc
 vendor/etc/init/android.hardware.memtrack@1.0-service.rc
 vendor/etc/init/vendor.qti.hardware.display.allocator@1.0-service.rc
-vendor/lib/hw/android.hardware.graphics.mapper@2.0-impl-qti-display.so
 vendor/lib/hw/android.hardware.memtrack@1.0-impl.so
 vendor/lib/hw/gralloc.default.so
 vendor/lib/hw/gralloc.sdm845.so
 vendor/lib/hw/hwcomposer.sdm845.so
 vendor/lib/hw/memtrack.sdm845.so
-vendor/lib/libdisplaydebug.so
 vendor/lib/libdisplayqos.so
 vendor/lib/libdrm.so
-vendor/lib/libdrmutils.so
-vendor/lib/libgpu_tonemapper.so
-vendor/lib/libgralloccore.so
-vendor/lib/libgrallocutils.so
-vendor/lib/libqdMetaData.so
-vendor/lib/libqdutils.so
-vendor/lib/libqservice.so
 vendor/lib/libsdedrm.so
-vendor/lib/libsdmcore.so
 vendor/lib/libsdmextension.so
-vendor/lib/libsdmutils.so
 vendor/lib/vendor.display.config@1.0.so
 vendor/lib/vendor.display.config@1.1.so
 vendor/lib/vendor.display.config@1.2.so
@@ -451,26 +431,15 @@ vendor/lib/vendor.display.config@1.6.so
 vendor/lib/vendor.display.config@1.7.so
 vendor/lib/vendor.display.config@1.8.so
 vendor/lib/vendor.display.config@1.9.so
-vendor/lib64/hw/android.hardware.graphics.mapper@2.0-impl-qti-display.so
 vendor/lib64/hw/android.hardware.memtrack@1.0-impl.so
 vendor/lib64/hw/gralloc.default.so
 vendor/lib64/hw/gralloc.sdm845.so
 vendor/lib64/hw/hwcomposer.sdm845.so
 vendor/lib64/hw/memtrack.sdm845.so
-vendor/lib64/libdisplaydebug.so
 vendor/lib64/libdisplayqos.so
 vendor/lib64/libdrm.so
-vendor/lib64/libdrmutils.so
-vendor/lib64/libgpu_tonemapper.so
-vendor/lib64/libgralloccore.so
-vendor/lib64/libgrallocutils.so
-vendor/lib64/libqdMetaData.so
-vendor/lib64/libqdutils.so
-vendor/lib64/libqservice.so
 vendor/lib64/libsdedrm.so
-vendor/lib64/libsdmcore.so
 vendor/lib64/libsdmextension.so
-vendor/lib64/libsdmutils.so
 vendor/lib64/vendor.display.config@1.0.so
 vendor/lib64/vendor.display.config@1.1.so
 vendor/lib64/vendor.display.config@1.2.so
@@ -818,30 +787,20 @@ vendor/lib64/vendor.qti.hardware.vpp@1.2.so
 # Media-Hardware
 vendor/lib/libOmxAacEnc.so
 vendor/lib/libOmxAmrEnc.so
-vendor/lib/libOmxCore.so
 vendor/lib/libOmxEvrcEnc.so
 vendor/lib/libOmxG711Enc.so
 vendor/lib/libOmxQcelp13Enc.so
 vendor/lib/libOmxSwVdec.so
 vendor/lib/libOmxSwVencMpeg4.so
-vendor/lib/libOmxVdec.so
-vendor/lib/libOmxVenc.so
-vendor/lib/libc2dcolorconvert.so
 vendor/lib/libmm-omxcore.so
-vendor/lib/libstagefrighthw.so
 vendor/lib64/libOmxAacEnc.so
 vendor/lib64/libOmxAmrEnc.so
-vendor/lib64/libOmxCore.so
 vendor/lib64/libOmxEvrcEnc.so
 vendor/lib64/libOmxG711Enc.so
 vendor/lib64/libOmxQcelp13Enc.so
 vendor/lib64/libOmxSwVdec.so
 vendor/lib64/libOmxSwVencMpeg4.so
-vendor/lib64/libOmxVdec.so
-vendor/lib64/libOmxVenc.so
-vendor/lib64/libc2dcolorconvert.so
 vendor/lib64/libmm-omxcore.so
-vendor/lib64/libstagefrighthw.so
 
 # Media XMLs
 vendor/etc/media_codecs.xml
@@ -999,8 +958,6 @@ vendor/lib/libril.so
 vendor/lib/libsystem_health_mon.so
 vendor/lib/vendor.samsung.hardware.radio.bridge@2.0.so
 vendor/lib/vendor.samsung.hardware.radio.channel@2.0.so
-vendor/lib/vendor.samsung.hardware.radio@2.0.so
-vendor/lib/vendor.samsung.hardware.radio@2.1.so
 vendor/lib64/libconfigdb.so
 vendor/lib64/libdsi_netctrl.so
 vendor/lib64/liblqe.so
@@ -1019,8 +976,6 @@ vendor/lib64/libsystem_health_mon.so
 vendor/lib64/vendor.qti.hardware.radio.atcmdfwd@1.0.so
 vendor/lib64/vendor.samsung.hardware.radio.bridge@2.0.so
 vendor/lib64/vendor.samsung.hardware.radio.channel@2.0.so
-vendor/lib64/vendor.samsung.hardware.radio@2.0.so
-vendor/lib64/vendor.samsung.hardware.radio@2.1.so
 
 # Radio-IMS
 -app/ImsSettings/ImsSettings.apk
@@ -1240,7 +1195,6 @@ vendor/bin/ppd
 vendor/bin/pvclicense_sample
 vendor/bin/qdcmss
 vendor/bin/qseecom_sample_client
-vendor/bin/secril_config_svc
 vendor/bin/secure_ui_sample_client
 vendor/bin/seemp_healthd
 vendor/bin/snap_utility_32
@@ -1338,33 +1292,26 @@ vendor/lib/libOmxBlackBar.so
 vendor/lib/libTigerCaV4.so
 vendor/lib/libTigerLogger.so
 vendor/lib/lib_SoundBooster_ver950.so
-vendor/lib/liba2dpoffload.so
 vendor/lib/libapex_cmn.so
 vendor/lib/libapex_utils.so
 vendor/lib/libarac.so
-vendor/lib/libbatterylistener.so
 vendor/lib/libbauthserver.so
 vendor/lib/libbauthtzcommon.so
 vendor/lib/libblurdetection.so
 vendor/lib/libblurdetection_interface.so
 vendor/lib/libchiss3alogdebug.so
-vendor/lib/libcirrusspkrprot.so
-vendor/lib/libcomprcapture.so
 vendor/lib/libcryptfshwcommon.so
 vendor/lib/libcryptfshwhidl.so
 vendor/lib/libdeccfg.so
 vendor/lib/libdiagjni.so
 vendor/lib/libdisplayconfig.so
 vendor/lib/libdualcapture.so
-vendor/lib/libexthwplugin.so
 vendor/lib/libfastcrc.so
 vendor/lib/libfloatingfeature.so
 vendor/lib/libfocuspeaking.so
 vendor/lib/libfocuspeaking_interface.so
 vendor/lib/libgtmdrv.so
-vendor/lib/libhdmiedid.so
 vendor/lib/libhdmipassthru.so
-vendor/lib/libhfp.so
 vendor/lib/libhifills.so
 vendor/lib/libhifills_interface.so
 vendor/lib/libhifistill_tuning.so
@@ -1414,7 +1361,6 @@ vendor/lib/libsnap_compute_wrapper.so
 vendor/lib/libsnap_vndk.so
 vendor/lib/libsnaplite_native.so
 vendor/lib/libsnaplite_wrapper.so
-vendor/lib/libsndmonitor.so
 vendor/lib/libsomx263dsw.so
 vendor/lib/libsomx264dsw.so
 vendor/lib/libsomxaacd.so
@@ -1436,7 +1382,6 @@ vendor/lib/libsomxwmv7d.so
 vendor/lib/libsomxwmv8d.so
 vendor/lib/libspictrl.so
 vendor/lib/libspiris.so
-vendor/lib/libspkrprot.so
 vendor/lib/libstagefright_amrnb_common.so
 vendor/lib/libstagefright_bufferqueue_helper_vendor.so
 vendor/lib/libstagefright_enc_common.so
