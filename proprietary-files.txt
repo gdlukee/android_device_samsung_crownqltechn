@@ -1283,7 +1283,6 @@ vendor/lib/libmfhdr_interface.so
 vendor/lib/libmmparser_lite_proprietary.so
 vendor/lib/libmmrtpdecoder_proprietary.so
 vendor/lib/libmmrtpencoder_proprietary.so
-vendor/lib/libopus.so
 vendor/lib/libpassese.so
 vendor/lib/libpredeflicker_native.so
 vendor/lib/libprofileparamstorage.so
@@ -1338,9 +1337,7 @@ vendor/lib/libsomxwmv7d.so
 vendor/lib/libsomxwmv8d.so
 vendor/lib/libspictrl.so
 vendor/lib/libspiris.so
-vendor/lib/libstagefright_amrnb_common.so
 vendor/lib/libstagefright_bufferqueue_helper_vendor.so
-vendor/lib/libstagefright_enc_common.so
 vendor/lib/libstagefright_flacdec.so
 vendor/lib/libstagefright_omx_vendor.so
 vendor/lib/libstagefright_soft_aacdec.so
@@ -1380,7 +1377,6 @@ vendor/lib/libvkmanager_vendor.so
 vendor/lib/libvndfwk_detect_jni.qti.so
 vendor/lib/libvndsecril-client.so
 vendor/lib/libvorbisidec.so
-vendor/lib/libvpx.so
 vendor/lib/soundfx/libgearvr.so
 vendor/lib/soundfx/libmysound.so
 vendor/lib/soundfx/libmyspace.so
