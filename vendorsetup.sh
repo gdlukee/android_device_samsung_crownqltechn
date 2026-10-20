@@ -26,4 +26,5 @@
     apply_patch "system/libhidl" "${DEVICE_DIR}/patches/0002-system-libhidl-mark-product-available.patch" "libhidl product_available patch"
     apply_patch "system/libhwbinder" "${DEVICE_DIR}/patches/0003-system-libhwbinder-mark-product-available.patch" "libhwbinder product_available patch"
     apply_patch "build/soong" "${DEVICE_DIR}/patches/0004-build-soong-ensure-api-35-in-final-api-levels.patch" "build/soong API 35 NDK variants patch"
+    apply_patch "packages/modules/Virtualization" "${DEVICE_DIR}/patches/0005-Virtualization-provide-default-microdroid-kernel-pre.patch" "Virtualization microdroid kernel patch"
 )
