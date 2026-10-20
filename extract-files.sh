@@ -97,6 +97,10 @@ function blob_fixup() {
             "${PATCHELF}" --replace-needed libpuresoftkeymasterdevice.so libpuresoftkeymasterdevice-v29.so "${2}"
             "${PATCHELF}" --replace-needed libsoftkeymasterdevice.so libsoftkeymasterdevice-v29.so "${2}"
             ;;
+        vendor/etc/init/wifi.rc|vendor/etc/wlan_common_rc)
+            [ "$2" = "" ] && return 0
+            sed -i "/vendor\.samsung\.hardware\.wifi\.supplicant/d" "${2}"
+            ;;
         vendor/bin/pm-service)
             [ "$2" = "" ] && return 0
             grep -q libutils-v33.so "${2}" || "${PATCHELF}" --add-needed "libutils-v33.so" "${2}"
