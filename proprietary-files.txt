@@ -195,7 +195,6 @@ vendor/lib64/vendor.qti.hardware.cvp@1.0.so
 lib/libchromaflash.so
 lib64/libseemore.so
 vendor/lib/android.hardware.camera.provider@2.4-legacy.so
-vendor/lib/android.hardware.camera.provider@2.5-legacy.so
 vendor/lib/camera/arcsoft_calibration.bin
 vendor/lib/camera/com.qti.sensor.imx318.so
 vendor/lib/camera/com.qti.sensor.imx320.so
