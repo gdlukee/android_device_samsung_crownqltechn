@@ -114,13 +114,11 @@ PRODUCT_AAPT_PREBUILT_DPI := xxxhdpi xxhdpi xhdpi hdpi
 PRODUCT_PACKAGES += \
     android.hardware.graphics.composer@2.3-service \
     android.hardware.graphics.mapper@2.0-impl-qti-display \
-    android.hardware.memtrack@1.0-impl \
-    android.hardware.memtrack@1.0-service
+    vendor.qti.hardware.memtrack-service
 
 PRODUCT_PACKAGES += \
     gralloc.sdm845 \
-    hwcomposer.sdm845 \
-    memtrack.sdm845
+    hwcomposer.qcom
 
 PRODUCT_PACKAGES += \
     libdisplayconfig.qti \
@@ -382,6 +380,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/samsung \
+    hardware/qcom-caf/common \
     vendor/qcom/opensource/usb/etc
 
 # Seccomp
