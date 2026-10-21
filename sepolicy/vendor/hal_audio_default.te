@@ -7,3 +7,6 @@ r_dir_file(hal_audio_default, mnt_vendor_file)
 # Radio properties (call state / in-call audio routing)
 get_prop(hal_audio_default, vendor_radio_prop)
 dontaudit hal_audio_default default_prop:file r_file_perms;
+
+# Audio HAL extension hwservice
+allow hal_audio_default hal_audio_hwservice:hwservice_manager find;

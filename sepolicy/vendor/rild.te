@@ -19,3 +19,6 @@ dontaudit rild radio_core_data_file:dir rw_dir_perms;
 dontaudit rild radio_core_data_file:file create_file_perms;
 dontaudit rild default_prop:file r_file_perms;
 dontaudit rild system_prop:file r_file_perms;
+
+# Samsung RIL channel hwservice
+allow rild hal_telephony_hwservice:hwservice_manager { add find };
