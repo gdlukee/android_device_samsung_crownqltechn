@@ -82,7 +82,6 @@ BOARD_KERNEL_CMDLINE := console=null androidboot.hardware=qcom video=vfb:640x400
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/1d84000.ufshc,any androidboot.bootdevice=1d84000.ufshc androidboot.init_fatal_reboot_target=recovery
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 KERNEL_SUPPORTS_LLVM_TOOLS := true
-TARGET_KERNEL_CLANG_VERSION := r487747c
 TARGET_KERNEL_CONFIG := sdm845_defconfig crownqlte_chn.config
 TARGET_KERNEL_SOURCE := kernel/samsung/sdm845
 
