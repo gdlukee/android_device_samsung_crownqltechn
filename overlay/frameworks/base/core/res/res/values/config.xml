@@ -971,4 +971,7 @@
     <!-- Number of physical SIM slots on the device -->
     <integer name="config_num_physical_slots">2</integer>
 
+    <!-- Disable task snapshots to prevent SurfaceFlinger composition crash on activity transition/finish -->
+    <bool name="config_disableTaskSnapshots">true</bool>
+
 </resources>
