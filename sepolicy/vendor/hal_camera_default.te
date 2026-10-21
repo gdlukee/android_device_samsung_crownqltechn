@@ -12,3 +12,4 @@ dontaudit hal_camera_default vold_prop:file r_file_perms;
 dontaudit hal_camera_default vold_config_prop:file r_file_perms;
 dontaudit hal_camera_default vold_post_fs_data_prop:file r_file_perms;
 dontaudit hal_camera_default ab_update_gki_prop:file r_file_perms;
+dontaudit hal_camera_default property_type:file r_file_perms;

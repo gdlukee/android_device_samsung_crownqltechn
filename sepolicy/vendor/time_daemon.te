@@ -1,2 +1,4 @@
 dontaudit time_daemon timeservice_app:dir search;
 dontaudit time_daemon timeservice_app:file r_file_perms;
+dontaudit time_daemon rild:dir search;
+dontaudit time_daemon rild:file r_file_perms;

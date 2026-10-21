@@ -7,5 +7,8 @@ allow vendor_snap_utility vendor_snap_data_file:dir create_dir_perms;
 allow vendor_snap_utility vendor_snap_data_file:file create_file_perms;
 
 allow vendor_snap_utility gpu_device:chr_file rw_file_perms;
+allow vendor_snap_utility ion_device:chr_file r_file_perms;
 
 dontaudit vendor_snap_utility default_prop:file r_file_perms;
+dontaudit vendor_snap_utility property_socket:sock_file write;
+dontaudit vendor_snap_utility system_boot_reason_prop:file r_file_perms;
