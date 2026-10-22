@@ -11,3 +11,6 @@ dalvik.vm.dex2oat-threads=4
 dalvik.vm.image-dex2oat-threads=4
 dalvik.vm.boot-dex2oat-threads=8
 dalvik.vm.madvise.random=true
+
+# Privapp permissions enforcement
+ro.control_privapp_permissions=log
