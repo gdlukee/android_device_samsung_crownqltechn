@@ -2,15 +2,13 @@ diff --git a/keystore2/src/km_compat/km_compat.cpp b/keystore2/src/km_compat/km_
 index 79dc5951..c207528c 100644
 --- a/keystore2/src/km_compat/km_compat.cpp
 +++ b/keystore2/src/km_compat/km_compat.cpp
-@@ -762,6 +762,11 @@ ScopedAStatus KeyMintDevice::deviceLocked(bool passwordOnly,
+@@ -762,6 +762,9 @@ ScopedAStatus KeyMintDevice::deviceLocked(bool passwordOnly,
  
  ScopedAStatus KeyMintDevice::earlyBootEnded() {
      auto ret = mDevice->earlyBootEnded();
 +    // Legacy Keymaster 3.0/4.0 does not implement earlyBootEnded.
-+    // Return OK so init.rc and vold FBE key derivation proceed normally.
-+    if (!ret.isOk() || static_cast<V4_0_ErrorCode>(ret) == V4_0_ErrorCode::UNIMPLEMENTED) {
-+        return convertErrorCode(KMV1::ErrorCode::OK);
-+    }
++    // Always return OK so init.rc and vold FBE key derivation proceed normally.
++    return convertErrorCode(KMV1::ErrorCode::OK);
      if (!ret.isOk()) {
          return convertErrorCode(KMV1::ErrorCode::UNKNOWN_ERROR);
      } else {
@@ -51,7 +49,7 @@ index 1a5045ec..3bf7ecb7 100644
                              e
 -                        )
 +                        );
-+                        curr_result
+                         curr_result
                      }
                  }
              }
