@@ -73,3 +73,5 @@
 /vendor/bin/snap_utility_64                                                                    u:object_r:vendor_snap_utility_exec:s0
 /vendor/bin/snap_utility_32                                                                    u:object_r:vendor_snap_utility_exec:s0
 /data/vendor/snap(/.*)?                                                                        u:object_r:vendor_snap_data_file:s0
+
+/(vendor|system/vendor)/bin/hw/android\.hardware\.usb-service\.samsung                          u:object_r:hal_usb_default_exec:s0
