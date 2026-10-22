@@ -75,3 +75,6 @@
 /data/vendor/snap(/.*)?                                                                        u:object_r:vendor_snap_data_file:s0
 
 /(vendor|system/vendor)/bin/hw/android\.hardware\.usb-service\.samsung                          u:object_r:hal_usb_default_exec:s0
+
+/(vendor|system/vendor)/bin/hw/android\.hardware\.power-service\.pixel-libperfmgr              u:object_r:hal_power_default_exec:s0
+/(vendor|system/vendor)/bin/sendhint                                                           u:object_r:hal_power_default_exec:s0
