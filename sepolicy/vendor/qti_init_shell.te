@@ -4,5 +4,8 @@ allow qti_init_shell sysfs_devfreq:file setattr;
 allow qti_init_shell sysfs_devices_system_cpu:file setattr;
 allow qti_init_shell kmsg_device:chr_file rw_file_perms;
 
+# Allow qti_init_shell to signal PowerHAL post-boot completion
+set_prop(qti_init_shell, vendor_power_prop)
+
 # Suppress harmless property read denials
 dontaudit qti_init_shell default_prop:file r_file_perms;
