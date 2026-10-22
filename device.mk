@@ -315,7 +315,6 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
 -include hardware/google/pixel/power-libperfmgr/aidl/device.mk
--include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 
 # Perf
 PRODUCT_PACKAGES += \
