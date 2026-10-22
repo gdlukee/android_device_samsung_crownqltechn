@@ -148,6 +148,7 @@ VENDOR_SECURITY_PATCH := 2022-06-01
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+-include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 
 # VNDK
 BOARD_VNDK_VERSION := current
