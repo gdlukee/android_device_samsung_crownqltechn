@@ -1,5 +1,5 @@
 diff --git a/keystore2/src/km_compat/km_compat.cpp b/keystore2/src/km_compat/km_compat.cpp
-index 285dd5b..b2e591d 100644
+index 79dc5951..c207528c 100644
 --- a/keystore2/src/km_compat/km_compat.cpp
 +++ b/keystore2/src/km_compat/km_compat.cpp
 @@ -762,6 +762,11 @@ ScopedAStatus KeyMintDevice::deviceLocked(bool passwordOnly,
@@ -14,3 +14,48 @@ index 285dd5b..b2e591d 100644
      if (!ret.isOk()) {
          return convertErrorCode(KMV1::ErrorCode::UNKNOWN_ERROR);
      } else {
+diff --git a/keystore2/src/maintenance.rs b/keystore2/src/maintenance.rs
+index 1a5045ec..3bf7ecb7 100644
+--- a/keystore2/src/maintenance.rs
++++ b/keystore2/src/maintenance.rs
+@@ -203,28 +203,32 @@ impl Maintenance {
+         sec_levels.iter().try_fold((), |_result, (sec_level, sec_level_string)| {
+             let curr_result = Maintenance::call_with_watchdog(*sec_level, name, &op, min_version);
+             match curr_result {
+-                Ok(()) => log::info!(
+-                    "Call to {} succeeded for security level {}.",
+-                    name,
+-                    &sec_level_string
+-                ),
++                Ok(()) => {
++                    log::info!(
++                        "Call to {} succeeded for security level {}.",
++                        name,
++                        &sec_level_string
++                    );
++                    Ok(())
++                }
+                 Err(ref e) => {
+                     if *sec_level == SecurityLevel::STRONGBOX
+                         && e.downcast_ref::<Error>()
+                             == Some(&Error::Km(ErrorCode::HARDWARE_TYPE_UNAVAILABLE))
+                     {
+-                        log::info!("Call to {} failed for StrongBox as it is not available", name,)
++                        log::info!("Call to {} failed for StrongBox as it is not available", name);
++                        Ok(())
+                     } else {
+                         log::error!(
+                             "Call to {} failed for security level {}: {}.",
+                             name,
+                             &sec_level_string,
+                             e
+-                        )
++                        );
++                        curr_result
+                     }
+                 }
+             }
+-            curr_result
+         })
+     }
+ 
