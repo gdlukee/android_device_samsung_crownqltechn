@@ -1,0 +1,29 @@
+From: fwlta <monkeyfwlta@protonmail.com>
+Date: Wed, 22 Oct 2026 14:30:00 +0000
+Subject: [PATCH] system/keymaster: Implement CreateKeymasterDevice(keymaster0_device_t*)
+
+Samsung's proprietary android.hardware.keymaster@3.0-impl.so references
+_ZN9keymaster2ng21CreateKeymasterDeviceEP17keymaster0_device which was declared
+in AndroidKeymaster3Device.h but omitted in AndroidKeymaster3Device.cpp in AOSP.
+Provide a minimal stub returning AndroidKeymaster3Device instance so the HAL can load.
+---
+ ng/AndroidKeymaster3Device.cpp | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/ng/AndroidKeymaster3Device.cpp b/ng/AndroidKeymaster3Device.cpp
+index 8c17f69..8bd7639 100644
+--- a/ng/AndroidKeymaster3Device.cpp
++++ b/ng/AndroidKeymaster3Device.cpp
+@@ -516,6 +516,10 @@ IKeymasterDevice* CreateKeymasterDevice(keymaster2_device_t* km2_device) {
+     return new (std::nothrow) AndroidKeymaster3Device(context, KeymasterHardwareProfile::KM2);
+ }
+ 
++IKeymasterDevice* CreateKeymasterDevice(keymaster0_device_t* /* km0_device */) {
++    return new (std::nothrow) AndroidKeymaster3Device();
++}
++
+ IKeymasterDevice* CreateKeymasterDevice(keymaster1_device_t* km1_device) {
+     auto context =
+         new (std::nothrow) Keymaster1PassthroughContext(KmVersion::KEYMASTER_3, km1_device);
+-- 
+2.43.0
