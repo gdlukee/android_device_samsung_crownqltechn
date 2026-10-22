@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: fwlta <monkeyfwlta@protonmail.com>
+Date: Thu, 22 Oct 2026 11:17:00 -0300
+Subject: [PATCH] rootdir: init.rc: disable blocking vdc keymaster earlyBootEnded
+
+On legacy Keymaster 3.0 devices without KeyMint, vdc blocks waiting for
+keystore maintenance service, deadlocking init at the Samsung splash logo.
+Disable this blocking call.
+---
+ rootdir/init.rc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/rootdir/init.rc b/rootdir/init.rc
+index 0cc1297..3fd771b 100644
+--- a/rootdir/init.rc
++++ b/rootdir/init.rc
+@@ -745,7 +745,7 @@ on post-fs-data
+     # we can tell keystore to stop allowing use of early-boot keys,
+     # and access its database for the first time to support creation and
+     # use of MAX_BOOT_LEVEL keys.
+-    exec - system system -- /system/bin/vdc keymaster earlyBootEnded
++    # exec - system system -- /system/bin/vdc keymaster earlyBootEnded
+ 
+     # Multi-installed APEXes are selected using persist props.
+     # Load persist properties and override properties (if enabled) from /data,
+-- 
+2.43.0
