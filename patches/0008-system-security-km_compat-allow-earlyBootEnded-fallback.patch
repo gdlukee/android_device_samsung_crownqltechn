@@ -5,13 +5,15 @@ index 79dc5951..c207528c 100644
 @@ -762,6 +762,9 @@ ScopedAStatus KeyMintDevice::deviceLocked(bool passwordOnly,
  
  ScopedAStatus KeyMintDevice::earlyBootEnded() {
-     auto ret = mDevice->earlyBootEnded();
 +    // Legacy Keymaster 3.0/4.0 does not implement earlyBootEnded.
-+    // Always return OK so init.rc and vold FBE key derivation proceed normally.
++    // Returning OK immediately avoids deadlocking on unsupported HAL IPC.
 +    return convertErrorCode(KMV1::ErrorCode::OK);
++    /*
+     auto ret = mDevice->earlyBootEnded();
      if (!ret.isOk()) {
          return convertErrorCode(KMV1::ErrorCode::UNKNOWN_ERROR);
      } else {
++    */
 diff --git a/keystore2/src/maintenance.rs b/keystore2/src/maintenance.rs
 index 1a5045ec..3bf7ecb7 100644
 --- a/keystore2/src/maintenance.rs
