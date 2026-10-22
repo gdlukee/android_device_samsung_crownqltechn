@@ -28,4 +28,6 @@
     apply_patch "build/soong" "${DEVICE_DIR}/patches/0004-build-soong-ensure-api-35-in-final-api-levels.patch" "build/soong API 35 NDK variants patch"
     apply_patch "packages/modules/Virtualization" "${DEVICE_DIR}/patches/0005-Virtualization-provide-default-microdroid-kernel-pre.patch" "Virtualization microdroid kernel patch"
     apply_patch "packages/apps/Nfc" "${DEVICE_DIR}/patches/0006-packages-apps-Nfc-add-apex_available-platform-for-Nf.patch" "packages/apps/Nfc platform apex_available patch"
+    apply_patch "frameworks/native" "${DEVICE_DIR}/patches/0007-frameworks-native-ScreenCaptureOutput-prevent-UAF.patch" "SurfaceFlinger ScreenCaptureOutput UAF patch"
+    apply_patch "system/security" "${DEVICE_DIR}/patches/0008-system-security-km_compat-allow-earlyBootEnded-fallback.patch" "keystore2 km_compat earlyBootEnded fallback patch"
 )

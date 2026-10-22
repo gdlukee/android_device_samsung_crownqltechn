@@ -1,0 +1,16 @@
+diff --git a/keystore2/src/km_compat/km_compat.cpp b/keystore2/src/km_compat/km_compat.cpp
+index 285dd5b..b2e591d 100644
+--- a/keystore2/src/km_compat/km_compat.cpp
++++ b/keystore2/src/km_compat/km_compat.cpp
+@@ -762,6 +762,11 @@ ScopedAStatus KeyMintDevice::deviceLocked(bool passwordOnly,
+ 
+ ScopedAStatus KeyMintDevice::earlyBootEnded() {
+     auto ret = mDevice->earlyBootEnded();
++    // Legacy Keymaster 3.0/4.0 does not implement earlyBootEnded.
++    // Return OK so init.rc and vold FBE key derivation proceed normally.
++    if (!ret.isOk() || static_cast<V4_0_ErrorCode>(ret) == V4_0_ErrorCode::UNIMPLEMENTED) {
++        return convertErrorCode(KMV1::ErrorCode::OK);
++    }
+     if (!ret.isOk()) {
+         return convertErrorCode(KMV1::ErrorCode::UNKNOWN_ERROR);
+     } else {

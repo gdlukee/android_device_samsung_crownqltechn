@@ -1,0 +1,54 @@
+diff --git a/services/surfaceflinger/ScreenCaptureOutput.cpp b/services/surfaceflinger/ScreenCaptureOutput.cpp
+index 41a9a1bb22..7a51ff8a41 100644
+--- a/services/surfaceflinger/ScreenCaptureOutput.cpp
++++ b/services/surfaceflinger/ScreenCaptureOutput.cpp
+@@ -65,7 +65,8 @@ ScreenCaptureOutput::ScreenCaptureOutput(
+         const RenderArea& renderArea, const compositionengine::Output::ColorProfile& colorProfile,
+         bool regionSampling, bool dimInGammaSpaceForEnhancedScreenshots,
+         bool enableLocalTonemapping)
+-      : mRenderArea(renderArea),
++      : mSourceCrop(renderArea.getSourceCrop()),
++        mCaptureFill(renderArea.getCaptureFill()),
+         mColorProfile(colorProfile),
+         mRegionSampling(regionSampling),
+         mDimInGammaSpaceForEnhancedScreenshots(dimInGammaSpaceForEnhancedScreenshots),
+@@ -81,7 +82,7 @@ renderengine::DisplaySettings ScreenCaptureOutput::generateClientCompositionDisp
+         const std::shared_ptr<renderengine::ExternalTexture>& buffer) const {
+     auto clientCompositionDisplay =
+             compositionengine::impl::Output::generateClientCompositionDisplaySettings(buffer);
+-    clientCompositionDisplay.clip = mRenderArea.getSourceCrop();
++    clientCompositionDisplay.clip = mSourceCrop;
+ 
+     auto renderIntent = static_cast<ui::RenderIntent>(clientCompositionDisplay.renderIntent);
+     if (mDimInGammaSpaceForEnhancedScreenshots && renderIntent != ui::RenderIntent::COLORIMETRIC &&
+@@ -129,14 +130,14 @@ ScreenCaptureOutput::generateClientCompositionRequests(
+         }
+     }
+ 
+-    Rect sourceCrop = mRenderArea.getSourceCrop();
++    Rect sourceCrop = mSourceCrop;
+     compositionengine::LayerFE::LayerSettings fillLayer;
+     fillLayer.source.buffer.buffer = nullptr;
+     fillLayer.source.solidColor = half3(0.0f, 0.0f, 0.0f);
+     fillLayer.geometry.boundaries =
+             FloatRect(static_cast<float>(sourceCrop.left), static_cast<float>(sourceCrop.top),
+                       static_cast<float>(sourceCrop.right), static_cast<float>(sourceCrop.bottom));
+-    fillLayer.alpha = half(RenderArea::getCaptureFillValue(mRenderArea.getCaptureFill()));
++    fillLayer.alpha = half(RenderArea::getCaptureFillValue(mCaptureFill));
+     clientCompositionLayers.insert(clientCompositionLayers.begin(), fillLayer);
+ 
+     return clientCompositionLayers;
+diff --git a/services/surfaceflinger/ScreenCaptureOutput.h b/services/surfaceflinger/ScreenCaptureOutput.h
+index c233ead575..43020224bd 100644
+--- a/services/surfaceflinger/ScreenCaptureOutput.h
++++ b/services/surfaceflinger/ScreenCaptureOutput.h
+@@ -65,7 +65,8 @@ protected:
+             const std::shared_ptr<renderengine::ExternalTexture>& buffer) const override;
+ 
+ private:
+-    const RenderArea& mRenderArea;
++    const Rect mSourceCrop;
++    const RenderArea::CaptureFill mCaptureFill;
+     const compositionengine::Output::ColorProfile& mColorProfile;
+     const bool mRegionSampling;
+     const bool mDimInGammaSpaceForEnhancedScreenshots;
