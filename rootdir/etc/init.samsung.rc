@@ -106,3 +106,10 @@ service argos-daemon /system/vendor/bin/argosd
     disabled
     oneshot
 
+on property:sys.boot_completed=1
+    setprop vendor.powerhal.init 1
+
+on property:init.svc.qcom-post-boot=stopped
+    setprop vendor.powerhal.init 1
+
+
