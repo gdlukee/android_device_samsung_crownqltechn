@@ -1138,8 +1138,6 @@ vendor/bin/qdcmss
 vendor/bin/qseecom_sample_client
 vendor/bin/secure_ui_sample_client
 vendor/bin/seemp_healthd
-vendor/bin/snap_utility_32
-vendor/bin/snap_utility_64
 vendor/bin/sscrpcd
 vendor/bin/tbaseLoader
 vendor/bin/test_diag
@@ -1164,7 +1162,6 @@ vendor/etc/init/netmgrd.rc
 vendor/etc/init/pa_daemon_qsee.rc
 vendor/etc/init/qdcmss.rc
 vendor/etc/init/qseecomd.rc
-vendor/etc/init/snap_utility.rc
 vendor/etc/init/vendor.qti.adsprpc-guestos-service.rc
 vendor/etc/init/vendor.qti.hardware.cryptfshw@1.0-service-qti.rc
 vendor/etc/init/vendor.qti.hardware.qseecom@1.0-service.rc
@@ -1198,8 +1195,6 @@ vendor/etc/saiv/ld/regress_matrix_short_13pt.dat
 vendor/etc/saiv/ld/regress_matrix_short_35pt.dat
 vendor/etc/sec_config
 vendor/etc/sec_config_oem
-vendor/etc/snap_gpu_kernel_32.bin
-vendor/etc/snap_gpu_kernel_64.bin
 vendor/etc/somxreg.conf
 vendor/etc/ssg/ta_config.json
 vendor/etc/ssg/tz_whitelist.json
