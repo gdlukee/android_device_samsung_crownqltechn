@@ -4244,7 +4244,7 @@ case "$target" in
 	echo "0:1324800" > /sys/module/cpu_boost/parameters/input_boost_freq
 	echo 120 > /sys/module/cpu_boost/parameters/input_boost_ms
 	# Limit the min frequency to 825MHz
-	echo 825000 > /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq
+	echo 300000 > /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq
 
 	# Change power debug parameters permission
 	chown radio.system /sys/module/qpnp_power_on/parameters/reset_enabled
