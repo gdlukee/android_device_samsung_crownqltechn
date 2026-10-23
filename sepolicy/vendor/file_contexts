@@ -79,7 +79,6 @@
 # Gatekeeper vendor storage
 /data/vendor/gatekeeper(/.*)?                                                                  u:object_r:vendor_gatekeeper_data_file:s0
 
-# USB HAL
 /(vendor|system/vendor)/bin/hw/android\.hardware\.usb-service\.samsung                          u:object_r:hal_usb_default_exec:s0
 
 # Power HAL (libperfmgr)
