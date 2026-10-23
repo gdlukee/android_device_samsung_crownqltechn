@@ -32,4 +32,5 @@
     apply_patch "system/security" "${DEVICE_DIR}/patches/0008-system-security-km_compat-allow-earlyBootEnded-fallback.patch" "keystore2 km_compat earlyBootEnded fallback patch"
     apply_patch "system/core" "${DEVICE_DIR}/patches/0009-system-core-rootdir-init.rc-disable-earlyBootEnded.patch" "init.rc disable earlyBootEnded patch"
     apply_patch "system/keymaster" "${DEVICE_DIR}/patches/0010-system-keymaster-disable-libkeymaster3device-for-prebuilt.patch" "system/keymaster disable libkeymaster3device patch"
+    apply_patch "hardware/samsung" "${DEVICE_DIR}/patches/0011-hardware-samsung-support-dual_role_usb-and-torch-recovery.patch" "hardware/samsung dual_role_usb and torch recovery patch"
 )

@@ -6,4 +6,4 @@ vendor.sys.qseecomd.enable                       u:object_r:vendor_tee_listener_
 vendor.bluetooth_fw_ver                          u:object_r:vendor_bluetooth_prop:s0
 audio.sys.noisy.broadcast.delay                  u:object_r:vendor_audio_prop:s0
 persist.audio.fluence.                           u:object_r:vendor_audio_prop:s0
-persist.camera.caldata.trace                     u:object_r:camera_prop:s0
+persist.camera.                                 u:object_r:camera_prop:s0
