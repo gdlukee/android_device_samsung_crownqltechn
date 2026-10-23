@@ -68,6 +68,14 @@ on post-fs-data
     chown system system /dev/network_throughput
 
 on boot
+    # Permission for USB dual role
+    chown system system /sys/class/dual_role_usb/otg_default/data_role
+    chown system system /sys/class/dual_role_usb/otg_default/power_role
+    chown system system /sys/class/dual_role_usb/otg_default/mode
+    chmod 0664 /sys/class/dual_role_usb/otg_default/data_role
+    chmod 0664 /sys/class/dual_role_usb/otg_default/power_role
+    chmod 0664 /sys/class/dual_role_usb/otg_default/mode
+
 # Permission for nfc, eSE driver
     chmod 0660 /dev/pn547
     chmod 0660 /dev/p61
