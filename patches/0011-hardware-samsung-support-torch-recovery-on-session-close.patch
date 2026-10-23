@@ -1,0 +1,169 @@
+diff --git a/aidl/camera/device/CameraDevice.cpp b/aidl/camera/device/CameraDevice.cpp
+index 65cba8d..2847138 100644
+--- a/aidl/camera/device/CameraDevice.cpp
++++ b/aidl/camera/device/CameraDevice.cpp
+@@ -21,11 +21,13 @@ std::string CameraDevice::kDeviceVersion = "1.1";
+ 
+ CameraDevice::CameraDevice(
+         sp<SamsungCameraModule> module, const std::string& cameraId,
+-        const SortedVector<std::pair<std::string, std::string>>& cameraDeviceNames)
++        const SortedVector<std::pair<std::string, std::string>>& cameraDeviceNames,
++        TorchStatusChangeFn torchCallback)
+     : mModule(module),
+       mCameraId(cameraId),
+       mDisconnected(false),
+-      mCameraDeviceNames(cameraDeviceNames) {
++      mCameraDeviceNames(cameraDeviceNames),
++      mTorchCallback(torchCallback) {
+     mCameraIdInt = atoi(mCameraId.c_str());
+     // Should not reach here as provider also validate ID
+     if (mCameraIdInt < 0) {
+@@ -359,6 +361,9 @@ ndk::ScopedAStatus CameraDevice::setTorchMode(bool in_on) {
+         status = getAidlStatus(mModule->setTorchMode(mCameraId.c_str(), in_on));
+         if (status == Status::OK) {
+             mTorchStrengthLevel = 1;
++            if (mTorchCallback) {
++                mTorchCallback(mCameraId, in_on ? TorchModeStatus::AVAILABLE_ON : TorchModeStatus::AVAILABLE_OFF);
++            }
+         }
+     }
+     return fromStatus(status);
+@@ -392,7 +397,12 @@ ndk::ScopedAStatus CameraDevice::getTorchStrengthLevel(int32_t* _aidl_return) {
+ std::shared_ptr<CameraDeviceSession> CameraDevice::createSession(
+         camera3_device_t* device, const camera_metadata_t* deviceInfo,
+         const std::shared_ptr<ICameraDeviceCallback>& callback) {
+-    return ndk::SharedRefBase::make<CameraDeviceSession>(device, deviceInfo, callback);
++    auto closeCb = [this]() {
++        if (mTorchCallback) {
++            mTorchCallback(mCameraId, TorchModeStatus::AVAILABLE_OFF);
++        }
++    };
++    return ndk::SharedRefBase::make<CameraDeviceSession>(device, deviceInfo, callback, closeCb);
+ }
+ 
+ binder_status_t CameraDevice::dump(int fd, const char** args, uint32_t numArgs) {
+diff --git a/aidl/camera/device/CameraDevice.h b/aidl/camera/device/CameraDevice.h
+index 61f4e8c..9e04d1f 100644
+--- a/aidl/camera/device/CameraDevice.h
++++ b/aidl/camera/device/CameraDevice.h
+@@ -10,6 +10,8 @@
+ 
+ #include <SamsungCameraModule.h>
+ #include <aidl/android/hardware/camera/common/Status.h>
++#include <aidl/android/hardware/camera/common/TorchModeStatus.h>
++#include <functional>
+ #include <aidl/android/hardware/camera/device/BnCameraDevice.h>
+ 
+ namespace android {
+@@ -20,6 +22,7 @@ namespace implementation {
+ 
+ using ::aidl::android::hardware::camera::common::CameraResourceCost;
+ using ::aidl::android::hardware::camera::common::Status;
++using ::aidl::android::hardware::camera::common::TorchModeStatus;
+ using ::aidl::android::hardware::camera::device::BnCameraDevice;
+ using ::aidl::android::hardware::camera::device::CameraMetadata;
+ using ::aidl::android::hardware::camera::device::ICameraDeviceCallback;
+@@ -29,6 +32,8 @@ using ::aidl::android::hardware::camera::device::StreamConfiguration;
+ using ::android::hardware::camera::common::helper::SamsungCameraModule;
+ 
+ class CameraDevice : public BnCameraDevice {
++  public:
++    using TorchStatusChangeFn = std::function<void(const std::string&, TorchModeStatus)>;
+   public:
+     // Called by provider HAL.
+     // Provider HAL must ensure the uniqueness of CameraDevice object per cameraId, or there could
+@@ -36,7 +41,8 @@ class CameraDevice : public BnCameraDevice {
+     // to keep track of all CameraDevice objects in order to notify CameraDevice when the underlying
+     // camera is detached.
+     CameraDevice(sp<SamsungCameraModule> module, const std::string& cameraId,
+-                 const SortedVector<std::pair<std::string, std::string>>& cameraDeviceNames);
++                 const SortedVector<std::pair<std::string, std::string>>& cameraDeviceNames,
++                 TorchStatusChangeFn torchCallback = nullptr);
+     virtual ~CameraDevice();
+ 
+     ndk::ScopedAStatus getCameraCharacteristics(CameraMetadata* _aidl_return) override;
+@@ -82,6 +88,7 @@ class CameraDevice : public BnCameraDevice {
+     int32_t mTorchStrengthLevel = 1;
+ 
+     const SortedVector<std::pair<std::string, std::string>>& mCameraDeviceNames;
++    TorchStatusChangeFn mTorchCallback = nullptr;
+ 
+     // gating access to mSession and mDisconnected
+     mutable Mutex mLock;
+diff --git a/aidl/camera/device/CameraDeviceSession.cpp b/aidl/camera/device/CameraDeviceSession.cpp
+index 157b6fa..c7563d4 100644
+--- a/aidl/camera/device/CameraDeviceSession.cpp
++++ b/aidl/camera/device/CameraDeviceSession.cpp
+@@ -47,8 +47,10 @@ buffer_handle_t CameraDeviceSession::sEmptyBuffer = nullptr;
+ 
+ CameraDeviceSession::CameraDeviceSession(camera3_device_t* device,
+                                          const camera_metadata_t* deviceInfo,
+-                                         const std::shared_ptr<ICameraDeviceCallback>& callback)
++                                         const std::shared_ptr<ICameraDeviceCallback>& callback,
++                                         CloseCallback closeCallback)
+     : camera3_callback_ops({&sProcessCaptureResult, &sNotify, nullptr, nullptr}),
++      mCloseCallback(closeCallback),
+       mDevice(device),
+       mDeviceVersion(device->common.version),
+       mFreeBufEarly(shouldFreeBufEarly()),
+@@ -1372,6 +1374,10 @@ ndk::ScopedAStatus CameraDeviceSession::close() {
+         mDevice->common.close(&mDevice->common);
+         ATRACE_END();
+ 
++        if (mCloseCallback) {
++            mCloseCallback();
++        }
++
+         // free all imported buffers
+         Mutex::Autolock _l(mInflightLock);
+         for (auto& pair : mCirculatingBuffers) {
+diff --git a/aidl/camera/device/CameraDeviceSession.h b/aidl/camera/device/CameraDeviceSession.h
+index 7bb38dc..742bd9b 100644
+--- a/aidl/camera/device/CameraDeviceSession.h
++++ b/aidl/camera/device/CameraDeviceSession.h
+@@ -60,9 +60,12 @@ typedef void(callbacks_notify_t)(const struct camera3_callback_ops*, const camer
+ }
+ 
+ class CameraDeviceSession : public BnCameraDeviceSession, protected camera3_callback_ops {
++  public:
++    using CloseCallback = std::function<void()>;
+   public:
+     CameraDeviceSession(camera3_device_t*, const camera_metadata_t* deviceInfo,
+-                        const std::shared_ptr<ICameraDeviceCallback>&);
++                        const std::shared_ptr<ICameraDeviceCallback>&,
++                        CloseCallback closeCallback = nullptr);
+     virtual ~CameraDeviceSession();
+     // Caller must use this method to check if CameraDeviceSession ctor failed
+     bool isInitFailed() { return mInitFail; }
+@@ -145,6 +148,7 @@ class CameraDeviceSession : public BnCameraDeviceSession, protected camera3_call
+         uint8_t aePrecaptureTrigger;
+     };
+ 
++    CloseCallback mCloseCallback = nullptr;
+     camera3_device_t* mDevice;
+     const uint32_t mDeviceVersion;
+     const bool mFreeBufEarly;
+diff --git a/aidl/camera/provider/CameraProvider.cpp b/aidl/camera/provider/CameraProvider.cpp
+index 8d30fee..9eaec01 100644
+--- a/aidl/camera/provider/CameraProvider.cpp
++++ b/aidl/camera/provider/CameraProvider.cpp
+@@ -419,8 +419,18 @@ ndk::ScopedAStatus CameraProvider::getCameraDeviceInterface(
+     }
+ 
+     ALOGV("Constructing camera device");
++    auto torchCb = [this](const std::string& camId, TorchModeStatus status) {
++        Mutex::Autolock _l(mCbLock);
++        if (mCallbacks != nullptr) {
++            for (auto const& deviceNamePair : mCameraDeviceNames) {
++                if (camId.empty() || deviceNamePair.first == camId) {
++                    mCallbacks->torchModeStatusChange(deviceNamePair.second, status);
++                }
++            }
++        }
++    };
+     std::shared_ptr<CameraDevice> deviceImpl =
+-            ndk::SharedRefBase::make<CameraDevice>(mModule, cameraId, mCameraDeviceNames);
++            ndk::SharedRefBase::make<CameraDevice>(mModule, cameraId, mCameraDeviceNames, torchCb);
+     if (deviceImpl == nullptr || deviceImpl->isInitFailed()) {
+         ALOGE("%s: camera device %s init failed!", __FUNCTION__, cameraId.c_str());
+         *_aidl_return = nullptr;

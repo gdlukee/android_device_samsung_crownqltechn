@@ -31,5 +31,3 @@ genfscon proc /bluetooth/sleep/lpm                                u:object_r:pro
 
 genfscon sysfs /wifi                                                                            u:object_r:vendor_sysfs_wifi:s0
 
-genfscon sysfs /class/dual_role_usb                                         u:object_r:sysfs_usb:s0
-genfscon sysfs /devices/platform/soc/a600000.ssusb                          u:object_r:sysfs_usb:s0
