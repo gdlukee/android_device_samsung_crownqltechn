@@ -192,3 +192,9 @@ sys.sysctl.extra_free_kbytes=24300
 # Graphics & RenderEngine
 debug.renderengine.backend=skiagl
 debug.sf.disable_backpressure=1
+
+pm.sleep_mode=1
+ro.ril.power_collapse=1
+persist.vendor.tcp.delack.enable=true
+wifi.supplicant_scan_interval=180
+persist.sys.purgeable_assets=1
