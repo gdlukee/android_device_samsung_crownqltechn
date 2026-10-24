@@ -124,9 +124,6 @@ vendor.display.enable_default_color_mode=1
 ro.vendor.fingerprint.type=rear
 ro.vendor.fingerprint.supports_gestures=false
 
-# FRP
-ro.frp.pst=/dev/block/persistent
-
 # Gatekeeper
 ro.hardware.gatekeeper=mdfpp
 
