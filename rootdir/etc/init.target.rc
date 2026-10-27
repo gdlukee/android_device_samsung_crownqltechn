@@ -34,6 +34,8 @@ import /vendor/etc/init/hw/init.${ro.product.vendor.name}.rc
 
 on early-init
     write /proc/sys/kernel/sched_boost 1
+    # Disable vblank IRQ immediately after display turn off to save idle power
+    write /sys/module/drm/parameters/vblankoffdelay -1
     mkdir /dsp 0771 media media
     mkdir /firmware 0771 system system
     mkdir /bt_firmware 0771 system system
@@ -140,6 +142,9 @@ on early-boot
     start irsc_util
 
 on boot
+    # Force GPU idle timeout to 58ms to match ULPS and save battery when idle
+    write /sys/class/kgsl/kgsl-3d0/idle_timer 58
+
 # BarTender
     mkdir /dev/cpuctl/bg_cached
     chown system system /dev/cpuctl/bg_cached/tasks
