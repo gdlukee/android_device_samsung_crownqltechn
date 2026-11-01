@@ -205,3 +205,10 @@ ro.ril.power_collapse=1
 persist.vendor.tcp.delack.enable=true
 wifi.supplicant_scan_interval=180
 persist.sys.purgeable_assets=1
+
+ro.vendor.perf.scroll_opt=true
+vendor.display.perf_hint_window=50
+
+# Fling Velocities
+ro.min.fling_velocity=160
+ro.max.fling_velocity=20000
