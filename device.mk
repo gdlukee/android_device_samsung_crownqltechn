@@ -434,6 +434,12 @@ PRODUCT_COPY_FILES += \
 # Inherit from crownqltechn vendor tree
 $(call inherit-product, vendor/samsung/crownqltechn/crownqltechn-vendor.mk)
 
+PRODUCT_COPY_FILES := $(filter-out \
+    vendor/%/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
+    vendor/%/media_codecs_performance.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
+    vendor/%/libnfc-nci.conf:$(TARGET_COPY_OUT_VENDOR)/etc/libnfc-nci.conf, \
+    $(PRODUCT_COPY_FILES))
+
 PRODUCT_PACKAGES += \
     android.hardware.media.omx@1.0-service
 
