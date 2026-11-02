@@ -1,5 +1,5 @@
 /dev/block/by-name/system                                      /system                    ext4     ro           wait,first_stage_mount
-/dev/block/by-name/vendor                                      /vendor                    ext4     ro,barrier=1,discard      wait,first_stage_mount
+/dev/block/by-name/vendor                                      /vendor                    ext4     ro,barrier=0,noatime,discard      wait,first_stage_mount
 /dev/block/bootdevice/by-name/userdata                                    /data                      ext4     noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered     latemount,wait,check,fileencryption=aes-256-xts:aes-256-cts:v1,quota,formattable
 /dev/block/bootdevice/by-name/persist                                     /mnt/vendor/persist        ext4     noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered     wait,check
 /dev/block/bootdevice/by-name/cache                                       /cache                     ext4     noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered     wait,check
@@ -14,4 +14,4 @@
 /dev/block/bootdevice/by-name/hidden                                      /preload                   ext4     noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered     voldmanaged=preload:auto,check
 /devices/platform/soc/8804000.sdhci/mmc_host/mmc*                         auto                       vfat     defaults            voldmanaged=sdcard:auto
 /devices/platform/soc/a600000.ssusb/a600000.dwc3/xhci-hcd.0.auto/usb*     auto                       auto     defaults            voldmanaged=usb:auto
-/dev/block/zram0                                                          none                       swap     defaults            zramsize=75%
+/dev/block/zram0                                                          none                       swap     defaults            zramsize=75%,max_comp_streams=8,zram_comp_algorithm=lz4
