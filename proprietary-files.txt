@@ -1034,13 +1034,6 @@ vendor/lib64/libtime_genoff.so
 # UBWC
 vendor/lib/libstreamparser.so
 
-# VR
-vendor/bin/hw/android.hardware.vr@1.0-service
-vendor/etc/init/android.hardware.vr@1.0-service.rc
-vendor/lib/hw/android.hardware.vr@1.0-impl.so
-vendor/lib/hw/vr.sdm845.so
-vendor/lib64/hw/android.hardware.vr@1.0-impl.so
-vendor/lib64/hw/vr.sdm845.so
 
 # Vibrator
 vendor/lib/hw/vibrator.default.so
