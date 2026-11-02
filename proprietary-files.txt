@@ -772,7 +772,6 @@ vendor/etc/media_profiles_vendor.xml
 vendor/etc/system_properties.xml
 
 # NFC
-system/etc/libnfc-nci.conf:vendor/etc/libnfc-nci.conf
 vendor/etc/nfc/sec_s3nrn82_rfreg.bin
 
 # Neural-networks
