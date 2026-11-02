@@ -90,12 +90,13 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             grep -q "libshim_cameradevice.so" "${2}" || "${PATCHELF}" --add-needed "libshim_cameradevice.so" "${2}"
             ;;
-        vendor/lib64/hw/android.hardware.keymaster@3.0-impl.so|vendor/lib64/libkeymaster3device.so|vendor/lib64/libskeymaster3device.so)
+        vendor/lib*/hw/android.hardware.keymaster@3.0-impl.so|vendor/lib*/libkeymaster3device*.so|vendor/lib*/libskeymaster3device.so)
             [ "$2" = "" ] && return 0
-            "${PATCHELF}" --replace-needed libcrypto.so libcrypto-v29.so "${2}"
-            "${PATCHELF}" --replace-needed libkeymaster_portable.so libkeymaster_portable-v29.so "${2}"
-            "${PATCHELF}" --replace-needed libpuresoftkeymasterdevice.so libpuresoftkeymasterdevice-v29.so "${2}"
-            "${PATCHELF}" --replace-needed libsoftkeymasterdevice.so libsoftkeymasterdevice-v29.so "${2}"
+            "${PATCHELF}" --replace-needed libkeymaster3device.so libkeymaster3device-v29.so "${2}" 2>/dev/null || true
+            "${PATCHELF}" --replace-needed libcrypto.so libcrypto-v29.so "${2}" 2>/dev/null || true
+            "${PATCHELF}" --replace-needed libkeymaster_portable.so libkeymaster_portable-v29.so "${2}" 2>/dev/null || true
+            "${PATCHELF}" --replace-needed libpuresoftkeymasterdevice.so libpuresoftkeymasterdevice-v29.so "${2}" 2>/dev/null || true
+            "${PATCHELF}" --replace-needed libsoftkeymasterdevice.so libsoftkeymasterdevice-v29.so "${2}" 2>/dev/null || true
             "${PATCHELF}" --remove-needed libhidltransport.so "${2}" 2>/dev/null || true
             "${PATCHELF}" --remove-needed libhwbinder.so "${2}" 2>/dev/null || true
             ;;
