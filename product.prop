@@ -29,3 +29,6 @@ ro.lmk.medium=900
 ro.sys.fw.bservice_enable=true
 ro.sys.fw.bservice_limit=8
 ro.sys.fw.bservice_age=5000
+
+# Network
+net.ipv4.tcp_congestion_control=bbr
