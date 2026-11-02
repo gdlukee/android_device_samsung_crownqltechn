@@ -38,9 +38,6 @@ on early-init
 on init
     symlink /dev/block/bootdevice/by-name/persistent  /dev/block/persistent
     symlink /dev/block/bootdevice/by-name/steady  /dev/block/steady
-    # Early ADB config
-    setprop persist.sys.usb.config adb
-    setprop sys.usb.config adb
 
 on fs
     mount none /mnt/vendor/efs /efs bind
@@ -60,10 +57,9 @@ on post-fs
     restorecon_recursive /dqmdbg
 
 on post-fs-data
-    # Force ADB on boot
-    setprop persist.sys.usb.config adb
-    setprop sys.usb.config adb
-    start adbd
+    mkdir /data/nfc 0770 nfc nfc
+    mkdir /data/nfc/param 0770 nfc nfc
+    mkdir /efs/nfc 0700 nfc nfc
     #argos
     chown system system /dev/network_throughput
 
