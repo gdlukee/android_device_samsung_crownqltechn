@@ -1,0 +1,26 @@
+diff --git a/Android.bp b/Android.bp
+index ce94f9b..07e83d2 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -87,6 +87,9 @@ android_app {
+             "FlaggedApi",
+         ],
+     },
++    apex_available: [
++        "//apex_available:platform",
++    ],
+ }
+ 
+ // NCI Configuration embedded in NFC apex.
+diff --git a/flags/Android.bp b/flags/Android.bp
+index 14e83d4..3051531 100644
+--- a/flags/Android.bp
++++ b/flags/Android.bp
+@@ -38,6 +38,7 @@ java_aconfig_library {
+         "//packages/apps/Nfc:__subpackages__",
+     ],
+     apex_available: [
++        "//apex_available:platform",
+         "com.android.nfcservices",
+     ],
+ }
