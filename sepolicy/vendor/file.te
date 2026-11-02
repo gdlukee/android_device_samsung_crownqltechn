@@ -21,3 +21,6 @@ type vendor_sysfs_sensors, fs_type, sysfs_type;
 
 # Gatekeeper vendor storage
 type vendor_gatekeeper_data_file, file_type, data_file_type;
+
+# NFC vendor data
+type vendor_nfc_vendor_data_file, file_type, data_file_type;
