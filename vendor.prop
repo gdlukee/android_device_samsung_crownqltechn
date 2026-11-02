@@ -176,7 +176,7 @@ ro.vendor.qti.va_aosp.support=1
 zygote.critical_window.minute=10
 
 # Memory Management & LMKD (6GB/8GB RAM optimizations)
-ro.lmk.kill_heaviest_task=true
+ro.lmk.kill_heaviest_task=false
 ro.lmk.kill_timeout_ms=100
 ro.lmk.downgrade_pressure=60
 ro.lmk.psi_complete_stall_ms=200
