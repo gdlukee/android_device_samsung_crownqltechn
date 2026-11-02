@@ -26,3 +26,8 @@ ro.lmk.swap_compression_ratio=4
 ro.lmk.swap_free_low_percentage=5
 ro.lmk.psi_partial_stall_ms=100
 ro.lmk.medium=900
+
+# B-Services
+ro.sys.fw.bservice_enable=true
+ro.sys.fw.bservice_limit=8
+ro.sys.fw.bservice_age=5000
