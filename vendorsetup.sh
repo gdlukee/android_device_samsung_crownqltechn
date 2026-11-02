@@ -23,8 +23,6 @@
     }
 
     apply_patch "frameworks/base" "${DEVICE_DIR}/patches/0001-SystemUI-screenrecord-Fix-recording-on-high-res-disp.patch" "SystemUI screenrecord patch"
-    apply_patch "system/libhidl" "${DEVICE_DIR}/patches/0002-system-libhidl-mark-product-available.patch" "libhidl product_available patch"
-    apply_patch "system/libhwbinder" "${DEVICE_DIR}/patches/0003-system-libhwbinder-mark-product-available.patch" "libhwbinder product_available patch"
     apply_patch "packages/modules/Virtualization" "${DEVICE_DIR}/patches/0005-Virtualization-provide-default-microdroid-kernel-pre.patch" "Virtualization microdroid kernel patch"
     apply_patch "packages/apps/Nfc" "${DEVICE_DIR}/patches/0006-packages-apps-Nfc-add-apex_available-platform-for-Nf.patch" "packages/apps/Nfc platform apex_available patch"
     apply_patch "frameworks/native" "${DEVICE_DIR}/patches/0007-frameworks-native-ScreenCaptureOutput-prevent-UAF.patch" "SurfaceFlinger ScreenCaptureOutput UAF patch"
