@@ -167,4 +167,7 @@ WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WPA_SUPPLICANT_VERSION           := VER_0_8_X
 WIFI_DRIVER_FW_PATH_PARAM        := "/sys/module/dhd/parameters/firmware_path"
 
+# Virtualization (AVF / Microdroid not supported on 4.9 kernel)
+PRODUCT_BUILD_VIRTUALIZATIONS_MODULE := false
+
 include vendor/samsung/crownqltechn/BoardConfigVendor.mk
