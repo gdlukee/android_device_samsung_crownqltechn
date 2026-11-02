@@ -59,6 +59,7 @@ on post-fs
 on post-fs-data
     mkdir /data/nfc 0770 nfc nfc
     mkdir /data/nfc/param 0770 nfc nfc
+    mkdir /data/vendor/nfc 0770 nfc nfc
     mkdir /efs/nfc 0700 nfc nfc
     #argos
     chown system system /dev/network_throughput
