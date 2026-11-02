@@ -30,5 +30,4 @@
     apply_patch "frameworks/native" "${DEVICE_DIR}/patches/0007-frameworks-native-ScreenCaptureOutput-prevent-UAF.patch" "SurfaceFlinger ScreenCaptureOutput UAF patch"
     apply_patch "system/core" "${DEVICE_DIR}/patches/0009-system-core-rootdir-init.rc-disable-earlyBootEnded.patch" "init.rc disable earlyBootEnded patch"
     apply_patch "system/keymaster" "${DEVICE_DIR}/patches/0010-system-keymaster-disable-libkeymaster3device-for-prebuilt.patch" "system/keymaster disable libkeymaster3device patch"
-    apply_patch "hardware/samsung" "${DEVICE_DIR}/patches/0011-hardware-samsung-support-torch-recovery-on-session-close.patch" "hardware/samsung torch recovery patch"
 )
