@@ -182,7 +182,9 @@ PRODUCT_PACKAGES += \
     android.hidl.manager@1.0 \
     android.hidl.manager@1.0.vendor \
     android.hidl.memory@1.0.vendor \
-    libhidlmemory.vendor:64
+    libhidlmemory.vendor:64 \
+    libhidltransport.vendor \
+    libhwbinder.vendor
 
 # Keylayout
 PRODUCT_COPY_FILES += \
@@ -240,6 +242,7 @@ PRODUCT_PACKAGES += \
     libOmxVenc \
     libstagefrighthw
 
+PRODUCT_COPY_FILES := $(filter-out %:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml %:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml,$(PRODUCT_COPY_FILES))
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
     $(LOCAL_PATH)/configs/media_codecs_performance.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
