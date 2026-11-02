@@ -25,6 +25,7 @@ PRODUCT_MANUFACTURER := samsung
 PRODUCT_GMS_CLIENTID_BASE := android-samsung
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="crownqltezh-user 10 QP1A.190711.020 N9600ZHU9FVH2 release-keys"
-
-BUILD_FINGERPRINT := samsung/crownqltezh/crownqltechn:10/QP1A.190711.020/N9600ZHU9FVH2:user/release-keys
+    BuildDesc="crownqltezh-user 10 QP1A.190711.020 N9600ZHU9FVH2 release-keys" \
+    BuildFingerprint=samsung/crownqltezh/crownqltechn:10/QP1A.190711.020/N9600ZHU9FVH2:user/release-keys \
+    DeviceProduct=crownqltezh \
+    SystemName=crownqltezh
