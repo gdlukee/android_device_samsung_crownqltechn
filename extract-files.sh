@@ -96,6 +96,8 @@ function blob_fixup() {
             "${PATCHELF}" --replace-needed libkeymaster_portable.so libkeymaster_portable-v29.so "${2}"
             "${PATCHELF}" --replace-needed libpuresoftkeymasterdevice.so libpuresoftkeymasterdevice-v29.so "${2}"
             "${PATCHELF}" --replace-needed libsoftkeymasterdevice.so libsoftkeymasterdevice-v29.so "${2}"
+            "${PATCHELF}" --remove-needed libhidltransport.so "${2}" 2>/dev/null || true
+            "${PATCHELF}" --remove-needed libhwbinder.so "${2}" 2>/dev/null || true
             ;;
         vendor/etc/init/wifi.rc|vendor/etc/wlan_common_rc)
             [ "$2" = "" ] && return 0
