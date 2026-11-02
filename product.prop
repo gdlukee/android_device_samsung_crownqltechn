@@ -34,3 +34,7 @@ ro.sys.fw.bservice_age=5000
 
 # Network
 net.ipv4.tcp_congestion_control=bbr
+
+# Bluetooth Audio
+persist.bluetooth.a2dp_offload.cap=sbc-aac-aptx-aptxhd-ldac
+persist.bluetooth.a2dp_offload.disabled=false
