@@ -764,8 +764,6 @@ vendor/lib64/libOmxSwVencMpeg4.so
 vendor/lib64/libmm-omxcore.so
 
 # Media XMLs
-vendor/etc/media_codecs.xml
-vendor/etc/media_codecs_performance.xml
 vendor/etc/media_profiles.xml
 vendor/etc/media_profiles_V1_0.xml
 vendor/etc/media_profiles_vendor.xml
