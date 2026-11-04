@@ -25,8 +25,6 @@
 # Shared conn data (bt CID, wifi version)
 /data/vendor/conn(/.*)?                                                                                    u:object_r:vendor_convergence_data_file:s0
 
-/data/vendor/nfc(/.*)?                                                                                     u:object_r:vendor_nfc_vendor_data_file:s0
-
 # Samsung fingerprint sensor device
 /dev/esfp[0-9]+                                                                                             u:object_r:fp_sensor_device:s0
 
