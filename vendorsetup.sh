@@ -26,4 +26,5 @@
     apply_patch "packages/apps/Nfc" "${DEVICE_DIR}/patches/0006-packages-apps-Nfc-add-apex_available-platform-for-Nf.patch" "packages/apps/Nfc platform apex_available patch"
     apply_patch "frameworks/native" "${DEVICE_DIR}/patches/0007-frameworks-native-ScreenCaptureOutput-prevent-UAF.patch" "SurfaceFlinger ScreenCaptureOutput UAF patch"
     apply_patch "system/core" "${DEVICE_DIR}/patches/0009-system-core-rootdir-init.rc-disable-earlyBootEnded.patch" "init.rc disable earlyBootEnded patch"
+    apply_patch "system/keymaster" "${DEVICE_DIR}/patches/0010-system-keymaster-disable-libkeymaster3device-for-prebuilt.patch" "system/keymaster disable libkeymaster3device patch"
 )
