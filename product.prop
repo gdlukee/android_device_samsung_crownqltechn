@@ -33,6 +33,9 @@ renderthread.skia.reduceopstasksplitting=true
 debug.hwui.skia_tracing_enabled=false
 debug.hwui.skia_use_perfetto_track_events=false
 
+# eBPF
+ro.bpf.kver_override=5.15.211
+
 # LMKD (6GB/8GB RAM Profile)
 ro.lmk.kill_heaviest_task=false
 ro.lmk.use_minfree_levels=false
