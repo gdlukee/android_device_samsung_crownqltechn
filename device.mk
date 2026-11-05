@@ -375,6 +375,7 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/google/interfaces \
     hardware/samsung \
     hardware/qcom-caf/common \
+    hardware/qcom-caf/sdm845 \
     vendor/qcom/opensource/usb/etc
 
 # Seccomp
