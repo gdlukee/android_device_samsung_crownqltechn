@@ -90,7 +90,18 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             grep -q "libshim_cameradevice.so" "${2}" || "${PATCHELF}" --add-needed "libshim_cameradevice.so" "${2}"
             ;;
-        vendor/lib*/hw/android.hardware.keymaster@3.0-impl.so|vendor/lib*/libkeymaster3device*.so|vendor/lib*/libskeymaster3device.so)
+        vendor/lib*/libkeymaster3device*.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --set-soname libkeymaster3device-v29.so "${2}" 2>/dev/null || true
+            "${PATCHELF}" --replace-needed libkeymaster3device.so libkeymaster3device-v29.so "${2}" 2>/dev/null || true
+            "${PATCHELF}" --replace-needed libcrypto.so libcrypto-v29.so "${2}" 2>/dev/null || true
+            "${PATCHELF}" --replace-needed libkeymaster_portable.so libkeymaster_portable-v29.so "${2}" 2>/dev/null || true
+            "${PATCHELF}" --replace-needed libpuresoftkeymasterdevice.so libpuresoftkeymasterdevice-v29.so "${2}" 2>/dev/null || true
+            "${PATCHELF}" --replace-needed libsoftkeymasterdevice.so libsoftkeymasterdevice-v29.so "${2}" 2>/dev/null || true
+            "${PATCHELF}" --remove-needed libhidltransport.so "${2}" 2>/dev/null || true
+            "${PATCHELF}" --remove-needed libhwbinder.so "${2}" 2>/dev/null || true
+            ;;
+        vendor/lib*/hw/android.hardware.keymaster@3.0-impl.so|vendor/lib*/libskeymaster3device.so)
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --replace-needed libkeymaster3device.so libkeymaster3device-v29.so "${2}" 2>/dev/null || true
             "${PATCHELF}" --replace-needed libcrypto.so libcrypto-v29.so "${2}" 2>/dev/null || true
@@ -99,6 +110,11 @@ function blob_fixup() {
             "${PATCHELF}" --replace-needed libsoftkeymasterdevice.so libsoftkeymasterdevice-v29.so "${2}" 2>/dev/null || true
             "${PATCHELF}" --remove-needed libhidltransport.so "${2}" 2>/dev/null || true
             "${PATCHELF}" --remove-needed libhwbinder.so "${2}" 2>/dev/null || true
+            ;;
+        product/lib*/com.quicinc.cne.*|product/lib*/vendor.qti.hardware.data.*|product/lib*/vendor.qti.imsrtpservice*|product/lib*/vendor.qti.latency*)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --remove-needed "libhidltransport.so" "${2}" 2>/dev/null || true
+            "${PATCHELF}" --remove-needed "libhwbinder.so" "${2}" 2>/dev/null || true
             ;;
         vendor/etc/init/wifi.rc|vendor/etc/wlan_common_rc)
             [ "$2" = "" ] && return 0
