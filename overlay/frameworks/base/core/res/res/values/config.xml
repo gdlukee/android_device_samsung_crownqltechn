@@ -974,4 +974,7 @@
     <!-- Enable task snapshots for recents thumbnails (SurfaceFlinger UAF fixed via ScreenCaptureOutput patch) -->
     <bool name="config_disableTaskSnapshots">false</bool>
 
+    <!-- Whether the device has a stylus. -->
+    <bool name="config_hasStylus">true</bool>
+
 </resources>
