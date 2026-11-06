@@ -1240,7 +1240,6 @@ vendor/lib/libsynaFpSensorTestNwd.so
 vendor/lib/libuniapi.so
 vendor/lib/libuniplugin.so
 vendor/lib/libvicom.so
-vendor/lib/libvideobeauty_interface.so
 vendor/lib/libvkmanager_vendor.so
 vendor/lib/libvndsecril-client.so
 vendor/lib/soundfx/libgearvr.so
@@ -1339,7 +1338,6 @@ vendor/lib64/libsynaFpSensorTestNwd.so
 vendor/lib64/libtzcom.so
 vendor/lib64/libuniapi.so
 vendor/lib64/libuniplugin.so
-vendor/lib64/libvideobeauty_interface.so
 vendor/lib64/libvkmanager_vendor.so
 vendor/lib64/libvkservice.so
 vendor/lib64/libvndsecril-client.so
