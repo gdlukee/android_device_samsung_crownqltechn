@@ -438,7 +438,8 @@ $(call inherit-product, vendor/samsung/crownqltechn/crownqltechn-vendor.mk)
 PRODUCT_COPY_FILES := $(filter-out \
     vendor/%/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
     vendor/%/media_codecs_performance.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
-    vendor/%/libnfc-nci.conf:$(TARGET_COPY_OUT_VENDOR)/etc/libnfc-nci.conf, \
+    vendor/%/libnfc-nci.conf:$(TARGET_COPY_OUT_VENDOR)/etc/libnfc-nci.conf \
+    vendor/%/libnfc-sec-vendor.conf:$(TARGET_COPY_OUT_VENDOR)/etc/libnfc-sec-vendor.conf, \
     $(PRODUCT_COPY_FILES))
 
 PRODUCT_PACKAGES += \
