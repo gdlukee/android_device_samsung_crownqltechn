@@ -28,8 +28,6 @@ vendor/lib/rfsa/adsp/libsns_low_lat_stream_skel.so
 
 # Atrace
 vendor/bin/hw/android.hardware.atrace@1.0-service
-vendor/etc/init/android.hardware.atrace@1.0-service.rc
--vendor/etc/vintf/manifest/android.hardware.atrace@1.0-service.xml
 
 # Audio
 vendor/bin/audioflacapp
@@ -418,7 +416,6 @@ vendor/lib64/libmm-hdcpmgr.so
 vendor/bin/hw/android.hardware.drm@1.0-service
 vendor/bin/hw/android.hardware.drm@1.2-service.clearkey
 vendor/bin/hw/android.hardware.drm@1.2-service.widevine
-vendor/etc/init/android.hardware.drm@1.0-service.rc
 vendor/etc/init/android.hardware.drm@1.2-service.clearkey.rc
 vendor/etc/init/android.hardware.drm@1.2-service.widevine.rc
 vendor/lib/hw/android.hardware.drm@1.0-impl.so
@@ -548,7 +545,6 @@ vendor/lib64/libgps.utils.so
 
 # Gatekeeper
 vendor/bin/hw/android.hardware.gatekeeper@1.0-service
-vendor/etc/init/android.hardware.gatekeeper@1.0-service.rc
 vendor/lib/android.hardware.gatekeeper@1.0-impl.so
 vendor/lib64/hw/gatekeeper.mdfpp.so
 vendor/lib64/android.hardware.gatekeeper@1.0-impl.so
@@ -626,7 +622,6 @@ vendor/firmware/ipa_fws.mdt
 
 # Keymaster
 vendor/bin/hw/android.hardware.keymaster@3.0-service
-vendor/etc/init/android.hardware.keymaster@3.0-service.rc
 vendor/lib/hw/android.hardware.keymaster@3.0-impl.so
 vendor/lib/libkeymaster3device.so:vendor/lib/libkeymaster3device-v29.so
 vendor/lib/libskeymaster3device.so
@@ -929,8 +924,6 @@ vendor/lib64/libsubsystem_control.so
 
 # Samsung
 vendor/etc/init/hw/init.samsung.bsp.rc
-vendor/etc/init/hw/init.samsung.display.rc
-vendor/etc/init/hw/init.samsung.rc
 vendor/lib/hw/com.samsung.chi.override.so
 vendor/lib/libBeauty_v4.camera.samsung.so
 vendor/lib/libFacePreProcessing.camera.samsung.so
@@ -1008,7 +1001,6 @@ vendor/lib64/vendor.qti.hardware.tui_comm@1.0.so
 # Thermal
 vendor/bin/hw/android.hardware.thermal@1.0-service
 vendor/bin/thermal-engine
-vendor/etc/init/android.hardware.thermal@1.0-service.rc
 vendor/etc/thermal-engine.conf
 vendor/lib/hw/android.hardware.thermal@1.0-impl.so
 vendor/lib/libthermalclient.so
@@ -1094,7 +1086,6 @@ vendor/etc/init/init.vendor.rilchip.rc
 vendor/etc/init/init.vendor.rilcommon.rc
 vendor/etc/init/ipa_fws.rc
 vendor/etc/init/ipacm-diag.rc
-vendor/etc/init/ipacm.rc
 vendor/etc/init/netmgrd.rc
 vendor/etc/init/pa_daemon_qsee.rc
 vendor/etc/init/qdcmss.rc
