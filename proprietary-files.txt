@@ -5,13 +5,11 @@ vendor/bin/adsprpcd
 vendor/lib/libadsp_default_listener.so
 vendor/lib/libadsprpc.so
 vendor/lib/libfastcvdsp_stub.so
-vendor/lib/libfastcvopt.so
 vendor/lib/libmdsprpc.so
 vendor/lib/libsdsprpc.so
 vendor/lib64/libadsp_default_listener.so
 vendor/lib64/libadsprpc.so
 vendor/lib64/libfastcvdsp_stub.so
-vendor/lib64/libfastcvopt.so
 vendor/lib64/libmdsprpc.so
 vendor/lib64/libsdsprpc.so
 
@@ -701,7 +699,6 @@ vendor/lib/libvppclient.so
 vendor/lib/libvpphcp.so
 vendor/lib/libvpphvx.so
 vendor/lib/libvpplibrary.so
-vendor/lib/libvpptestutils.so
 vendor/lib/vendor.qti.hardware.vpp@1.1.so
 vendor/lib/vendor.qti.hardware.vpp@1.2.so
 vendor/lib64/libAlacSwDec.so
@@ -718,7 +715,6 @@ vendor/lib64/libvppclient.so
 vendor/lib64/libvpphcp.so
 vendor/lib64/libvpphvx.so
 vendor/lib64/libvpplibrary.so
-vendor/lib64/libvpptestutils.so
 vendor/lib64/vendor.qti.hardware.vpp@1.1.so
 vendor/lib64/vendor.qti.hardware.vpp@1.2.so
 
@@ -937,7 +933,6 @@ vendor/etc/init/hw/init.samsung.display.rc
 vendor/etc/init/hw/init.samsung.rc
 vendor/lib/hw/com.samsung.chi.override.so
 vendor/lib/libBeauty_v4.camera.samsung.so
-vendor/lib/libDLInterface.camera.samsung.so
 vendor/lib/libFacePreProcessing.camera.samsung.so
 vendor/lib/libHprFace_GAE_api.camera.samsung.so
 vendor/lib/libHpr_RecGAE_cvFeature_v1.0.camera.samsung.so
@@ -952,7 +947,6 @@ vendor/lib/libsamsungVoipResampler.so
 vendor/lib/libxcv.camera.samsung.so
 vendor/lib/soundfx/libsamsungSoundbooster_plus.so
 vendor/lib64/libBeauty_v4.camera.samsung.so
-vendor/lib64/libDLInterface.camera.samsung.so
 vendor/lib64/libFacePreProcessing.camera.samsung.so
 vendor/lib64/libHprFace_GAE_api.camera.samsung.so
 vendor/lib64/libHpr_RecGAE_cvFeature_v1.0.camera.samsung.so
@@ -1059,21 +1053,15 @@ vendor/etc/wifi/nvram.txt_murata_r041_b2
 # Misc
 vendor/app/mcRegistry/07010000000000000000000000000000.tlbin
 vendor/app/mcRegistry/ffffffffd00000000000000000000014.tlbin
-vendor/bin/PktRspTest
 vendor/bin/StoreKeybox
 vendor/bin/adpl
 vendor/bin/argosd
-vendor/bin/cplay
 vendor/bin/diag_callback_sample
 vendor/bin/diag_dci_sample
-vendor/bin/diag_klog
 vendor/bin/diag_mdlog
-vendor/bin/diag_socket_log
 vendor/bin/diag_uart_log
 vendor/bin/factory.ssc
 vendor/bin/fmconfig
-vendor/bin/fmfactorytest
-vendor/bin/fmfactorytestserver
 vendor/bin/hw/capabilityconfigstoretest
 vendor/bin/hw/macloader
 vendor/bin/hw/mfgloader
@@ -1088,13 +1076,9 @@ vendor/bin/mdm_helper_proxy
 vendor/bin/pm_proxy_helper
 vendor/bin/pvclicense_sample
 vendor/bin/qdcmss
-vendor/bin/qseecom_sample_client
-vendor/bin/secure_ui_sample_client
 vendor/bin/seemp_healthd
 vendor/bin/sscrpcd
 vendor/bin/tbaseLoader
-vendor/bin/test_diag
-vendor/bin/test_model.json
 vendor/bin/time_client
 vendor/bin/vppservice
 vendor/bin/wvkprov
@@ -1132,20 +1116,6 @@ vendor/etc/plmn_delta_hktw.bin
 vendor/etc/plmn_se13.bin
 vendor/etc/process_authenticator/pa_config
 vendor/etc/public.libraries.txt.backup
-vendor/etc/saiv/fd/fast_face_detect_model_full_angle_16_CHAR.dat
-vendor/etc/saiv/gae/MeanFea.bin
-vendor/etc/saiv/gae/ParaFea.bin
-vendor/etc/saiv/gae/PmAgeFeatSelIdx.bin
-vendor/etc/saiv/gae/PmAgeModel.bin
-vendor/etc/saiv/gae/PmExpFeatSelIdx.bin
-vendor/etc/saiv/gae/PmExpModel.bin
-vendor/etc/saiv/gae/PmGenModel.bin
-vendor/etc/saiv/gae/PmGenderFeatSelIdx.bin
-vendor/etc/saiv/ld/avg_hog_13pt.dat
-vendor/etc/saiv/ld/avg_hog_35pt.dat
-vendor/etc/saiv/ld/mean_35pt.txt
-vendor/etc/saiv/ld/regress_matrix_short_13pt.dat
-vendor/etc/saiv/ld/regress_matrix_short_35pt.dat
 vendor/etc/sec_config
 vendor/etc/sec_config_oem
 vendor/etc/somxreg.conf
@@ -1219,7 +1189,6 @@ vendor/lib/libprofileparamstorage.so
 vendor/lib/libqcbor.so
 vendor/lib/libqdma.so
 vendor/lib/librecordalive.so
-vendor/lib/libsaiv_BeautySolutionVideo.so
 vendor/lib/libsaped.so
 vendor/lib/libsavsac.so
 vendor/lib/libsavscmn.so
@@ -1238,13 +1207,6 @@ vendor/lib/libsmartfocusengine.so
 vendor/lib/libsnaace.so
 vendor/lib/libsnamrnb.so
 vendor/lib/libsnamrwb.so
-vendor/lib/libsnap_caffe.so
-vendor/lib/libsnap_caffe_wrapper.so
-vendor/lib/libsnap_compute.so
-vendor/lib/libsnap_compute_wrapper.so
-vendor/lib/libsnap_vndk.so
-vendor/lib/libsnaplite_native.so
-vendor/lib/libsnaplite_wrapper.so
 vendor/lib/libsomx263dsw.so
 vendor/lib/libsomx264dsw.so
 vendor/lib/libsomxaacd.so
@@ -1291,7 +1253,6 @@ vendor/lib/vendor.qti.hardware.cacert@1.0.so
 vendor/lib/vendor.qti.hardware.cryptfshw@1.0.so
 vendor/lib/vendor.qti.hardware.qseecom@1.0.so
 vendor/lib64/hw/vendor.qti.hardware.qseecom@1.0-impl.so
-vendor/lib64/libFacialStickerEngine.arcsoft.so
 vendor/lib64/libHMT.so
 vendor/lib64/libIDDQD_core.so
 vendor/lib64/libIDDQD_interface.so
@@ -1334,7 +1295,6 @@ vendor/lib64/libpassese.so
 vendor/lib64/libprofileparamstorage.so
 vendor/lib64/libqcbor.so
 vendor/lib64/libreffeature.so
-vendor/lib64/libsaiv_BeautySolutionVideo.so
 vendor/lib64/libsaped.so
 vendor/lib64/libsavsac.so
 vendor/lib64/libsavscmn.so
@@ -1351,13 +1311,6 @@ vendor/lib64/libsmartfocusengine.so
 vendor/lib64/libsnaace.so
 vendor/lib64/libsnamrnb.so
 vendor/lib64/libsnamrwb.so
-vendor/lib64/libsnap_caffe.so
-vendor/lib64/libsnap_caffe_wrapper.so
-vendor/lib64/libsnap_compute.so
-vendor/lib64/libsnap_compute_wrapper.so
-vendor/lib64/libsnap_vndk.so
-vendor/lib64/libsnaplite_native.so
-vendor/lib64/libsnaplite_wrapper.so
 vendor/lib64/libsomx263dsw.so
 vendor/lib64/libsomx264dsw.so
 vendor/lib64/libsomxaacd.so
@@ -1402,11 +1355,3 @@ vendor/lib64/vendor.qti.hardware.automotive.vehicle@1.0.so
 vendor/lib64/vendor.qti.hardware.cacert@1.0.so
 vendor/lib64/vendor.qti.hardware.cryptfshw@1.0.so
 vendor/lib64/vendor.qti.hardware.qseecom@1.0.so
-vendor/saiv/image_understanding/db/aic_classifier/aic_classifier_cnn.prototxt
-vendor/saiv/image_understanding/db/aic_classifier/aic_classifier_cnn_light.caffemodel
-vendor/saiv/image_understanding/db/aic_detector/aic_detector_cnn.prototxt
-vendor/saiv/image_understanding/db/aic_detector/aic_detector_cnn_light.caffemodel
-vendor/saiv/image_understanding/db/aig_classifier/aig_classifier_cnn.prototxt
-vendor/saiv/image_understanding/db/aig_classifier/aig_classifier_cnn_light.caffemodel
-vendor/saiv/image_understanding/db/aig_detector/aig_detector_cnn.prototxt
-vendor/saiv/image_understanding/db/aig_detector/aig_detector_cnn_light.caffemodel
