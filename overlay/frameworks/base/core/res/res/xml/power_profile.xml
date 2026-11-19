@@ -93,6 +93,7 @@
         <value>2476800</value>
         <value>2553600</value>
         <value>2649600</value>
+        <value>2803200</value>
     </array>
     <array name="cpu.core_power.cluster1">
         <value>74</value>
@@ -119,6 +120,7 @@
         <value>380.3</value>
         <value>421.7</value>
         <value>478.9</value>
+        <value>489.33</value>
     </array>
     <item name="cpu.suspend">7.15</item>
     <item name="cpu.idle">14.6</item>
@@ -126,6 +128,7 @@
     <item name="bluetooth.controller.idle">0</item>
     <item name="bluetooth.controller.rx">10</item>
     <item name="bluetooth.controller.tx">10</item>
+    <item name="bluetooth.controller.voltage">3300</item>
     <item name="wifi.controller.idle">1</item>
     <item name="wifi.controller.rx">65</item>
     <item name="wifi.controller.tx">265</item>
