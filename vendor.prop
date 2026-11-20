@@ -212,3 +212,7 @@ ro.max.fling_velocity=20000
 
 # Incremental FS
 ro.incremental.enable=yes
+
+log.tag.ANDR-PERF-RESOURCEQS=S
+log.tag.ANDR-PERF-UTIL=S
+log.tag.ANDR-PERF-OPTSHANDLER=S
