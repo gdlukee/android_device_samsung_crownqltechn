@@ -40,7 +40,7 @@ vendor.audio.feature.hdmi_edid.enable=true
 vendor.audio.feature.hfp.enable=true
 vendor.audio.feature.hwdep_cal.enable=false
 vendor.audio.feature.maxx_audio.enable=false
-vendor.audio.feature.multi_voice_session.enable=false
+vendor.audio.feature.multi_voice_session.enable=true
 vendor.audio.feature.snd_mon.enable=true
 vendor.audio.feature.spkr_prot.enable=true
 vendor.audio.feature.usb_offload.enable=true
@@ -149,6 +149,7 @@ ro.vendor.extension_library=libqti-perfd-client.so
 vendor.sec.rild.libpath=/vendor/lib64/libsec-ril.so
 vendor.sec.rild.libpath2=/vendor/lib64/libsec-ril-dsds.so
 persist.vendor.radio.atfwd.start=true
+persist.vendor.radio.enableadvancedscan=true
 ro.radio.noril=no
 ro.telephony.default_network=9,9
 ro.vendor.multisim.simslotcount=2
@@ -214,3 +215,6 @@ vendor.display.perf_hint_window=50
 # Fling Velocities
 ro.min.fling_velocity=160
 ro.max.fling_velocity=20000
+
+# Incremental FS
+ro.incremental.enable=yes
