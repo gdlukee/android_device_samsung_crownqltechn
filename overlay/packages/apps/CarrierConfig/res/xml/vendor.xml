@@ -5,7 +5,12 @@
      must use explicit filters for MCC ad MNC if that is desired. -->
 
 <carrier_config_list>
+    <!-- Baseline VoLTE defaults -->
     <carrier_config>
+        <boolean name="carrier_volte_available_bool" value="true" />
+        <boolean name="carrier_default_volte_switch_on_bool" value="true" />
+        <boolean name="enhanced_4g_lte_on_by_default_bool" value="true" />
+        <boolean name="editable_enhanced_4g_lte_bool" value="true" />
         <boolean name="show_4g_for_lte_data_icon_bool" value="false"/>
     </carrier_config>
 </carrier_config_list>
