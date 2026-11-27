@@ -28,9 +28,7 @@
 #
 
 import /vendor/etc/init/hw/init.samsung.rc
-#hard-coded this change for crown,star and star2 in init.${ro.product.vendor.name}.rc file
-#import /vendor/etc/init/hw/init.${ro.product.vendor.device}.rc
-import /vendor/etc/init/hw/init.${ro.product.vendor.name}.rc
+import /vendor/etc/init/hw/init.crownqlte.rc
 
 on early-init
     write /proc/sys/kernel/sched_boost 1
@@ -116,11 +114,6 @@ on post-fs
 
     write /dev/ipa 1
 
-service sec_nvm /vendor/bin/sec_nvm
-    class core
-    user system
-    group system
-
 on late-fs
     wait_for_prop hwservicemanager.ready true
     mount_all /vendor/etc/fstab.qcom --late
@@ -203,11 +196,6 @@ on boot
     write /dev/cpuset/system-background/cpus 0-7
 
 #USB controller configuration
-    setprop vendor.usb.rndis.func.name "gsi"
-    setprop vendor.usb.rmnet.func.name "gsi"
-    setprop vendor.usb.rmnet.inst.name "rmnet"
-    setprop vendor.usb.dpl.inst.name "dpl"
-    setprop vendor.usb.qdss.inst.name "qdss"
     setprop vendor.usb.controller a600000.dwc3
     setprop sys.usb.configfs 1
 
@@ -216,9 +204,6 @@ on boot && property:persist.vendor.usb.controller.default=*
 
 on property:vendor.usb.controller=*
     setprop sys.usb.controller ${vendor.usb.controller}
-
-#Load WLAN driver
-    insmod /vendor/lib/modules/qca_cld3_wlan.ko
 
 #start camera server as daemon
 #service qcamerasvr /system/bin/mm-qcamera-daemon
@@ -251,29 +236,7 @@ on property:sys.shutdown.requested=*
     stop vendor.per_proxy
 
 on charger
-    start vendor.power_off_alarm
     setprop sys.usb.configfs 1
-
-## import cne init file
-#on post-fs
-#    export LD_PRELOAD /vendor/lib/libNimsWrap.so
-#
-## Allow usb charging to be disabled peristently
-#on property:persist.usb.chgdisabled=1
-#    write /sys/class/power_supply/battery/charging_enabled 0
-#
-#on property:persist.usb.chgdisabled=0
-#    write /sys/class/power_supply/battery/charging_enabled 1
-
-service spdaemon /vendor/bin/spdaemon
-    class core
-    user system
-    group system
-
-service hdcp_srm /vendor/bin/hdcp_srm
-    class core
-    user system
-    group system
 
 #service qosmgrd /system/bin/qosmgr /system/etc/qosmgr_rules.xml
 #   user system

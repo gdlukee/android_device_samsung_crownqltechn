@@ -8,7 +8,13 @@ pm.dexopt.bg-dexopt=speed-profile
 dalvik.vm.dex2oat-threads=4
 dalvik.vm.image-dex2oat-threads=4
 dalvik.vm.boot-dex2oat-threads=8
-dalvik.vm.madvise.random=true
+dalvik.vm.parallel-image-loading=true
+dalvik.vm.madvise.vdexfile.size=104857600
+dalvik.vm.madvise.odexfile.size=104857600
+dalvik.vm.madvise.artfile.size=0
+dalvik.vm.useartservice=true
+dalvik.vm.enable_pr_dexopt=true
+dalvik.vm.allow_profile_code=true
 
 # Privapp permissions enforcement
 ro.control_privapp_permissions=log
@@ -18,22 +24,45 @@ ro.surface_flinger.supports_background_blur=0
 ro.sf.blurs_are_expensive=1
 persist.sys.sf.disable_blurs=1
 
-# LMKD
+# Graphics & RenderEngine
+debug.renderengine.backend=skiaglthreaded
+debug.hwui.renderer=skiagl
+renderthread.skia.reduceopstasksplitting=true
+debug.hwui.skia_tracing_enabled=false
+debug.hwui.skia_use_perfetto_track_events=false
+
 ro.lmk.kill_heaviest_task=false
-ro.lmk.use_minfree_levels=true
+ro.lmk.use_minfree_levels=false
 ro.lmk.use_new_strategy=true
 ro.lmk.swap_compression_ratio=2
 ro.lmk.relaxed_available_memory=true
 ro.lmk.filecache_min_kb=153600
 ro.lmk.swap_free_low_percentage=7
 ro.lmk.psi_partial_stall_ms=200
+ro.lmk.psi_complete_stall_ms=200
+ro.lmk.kill_timeout_ms=100
+ro.lmk.downgrade_pressure=60
 ro.lmk.lowmem_min_oom_score=900
 ro.lmk.medium=900
 
-# B-Services
+ro.sys.fw.bg_apps_limit=32
 ro.sys.fw.bservice_enable=true
 ro.sys.fw.bservice_limit=8
 ro.sys.fw.bservice_age=5000
+persist.sys.app_compact_full=true
+persist.sys.app_compact_procstate_throttle=10000
+persist.sys.app_compact_full_rss_throttle_kb=12000
+sys.sysctl.extra_free_kbytes=24300
+
+# Fling Velocities
+ro.min.fling_velocity=160
+ro.max.fling_velocity=20000
+
+# Incremental FS
+ro.incremental.enable=yes
+
+ro.telephony.block_binder_thread_on_incoming_calls=false
+ro.telephony.call_ring.multiple=false
 
 # Network
 net.ipv4.tcp_congestion_control=bbr

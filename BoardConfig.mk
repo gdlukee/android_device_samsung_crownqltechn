@@ -29,7 +29,6 @@ TARGET_2ND_CPU_VARIANT_RUNTIME := kryo385
 
 # Dexpreopt
 WITH_DEXPREOPT := true
-USE_DEX2OAT_DEBUG := false
 DEXPREOPT_GENERATE_APEX_IMAGE := true
 
 # Audio
@@ -165,7 +164,5 @@ WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WPA_SUPPLICANT_VERSION           := VER_0_8_X
 WIFI_DRIVER_FW_PATH_PARAM        := "/sys/module/dhd/parameters/firmware_path"
-
-PRODUCT_BUILD_VIRTUALIZATIONS_MODULE := false
 
 include vendor/samsung/crownqltechn/BoardConfigVendor.mk
