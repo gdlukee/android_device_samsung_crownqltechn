@@ -936,4 +936,7 @@
 
     <!-- Whether device supports double tap to wake -->
     <bool name="config_supportDoubleTapWake">true</bool>
+    <!-- Desktop mode is not supported by this device. -->
+    <bool name="config_isDesktopModeSupported">false</bool>
+
 </resources>
