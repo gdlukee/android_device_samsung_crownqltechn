@@ -91,10 +91,6 @@ PRODUCT_PACKAGES += \
     camera.device@3.5-impl:32 \
     libshim_cameradevice
 
-# Configstore
-PRODUCT_PACKAGES += \
-    disable_configstore
-
 # Context Hub
 PRODUCT_PACKAGES += \
     android.hardware.contexthub@1.0-impl.generic \
