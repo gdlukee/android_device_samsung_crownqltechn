@@ -1,0 +1,29 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libsamsungSoundBoosterPlus",
+    defaults: ["android_hardware_audio_config_defaults"],
+    vendor: true,
+    relative_install_path: "soundfx",
+    compile_multilib: "32",
+
+    srcs: ["SoundBoosterEffect.cpp"],
+
+    shared_libs: [
+        "//vendor/samsung/crownqltechn:lib_SoundBooster_ver950",
+        "liblog",
+    ],
+
+    header_libs: [
+        "libaudio_system_headers",
+        "libhardware_headers",
+    ],
+
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}
