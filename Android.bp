@@ -1,83 +1,11 @@
 //
-// Copyright (C) 2025 The LineageOS Project
-//
+// SPDX-FileCopyrightText: The LineageOS Project
 // SPDX-License-Identifier: Apache-2.0
 //
 
 soong_namespace {
-   imports: [
-     "hardware/samsung",
-   ],
-}
-
-cc_prebuilt_library_shared {
-	name: "libcrypto-v29",
-	stem: "libcrypto-v29",
-	owner: "samsung",
-	strip: {
-		none: true,
-	},
-	target: {
-		android_arm64: {
-			srcs: ["keymaster/libcrypto-v29.so"],
-		},
-	},
-	compile_multilib: "64",
-	check_elf_files: false,
-	prefer: true,
-	soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-	name: "libkeymaster_portable-v29",
-	stem: "libkeymaster_portable-v29",
-	owner: "samsung",
-	strip: {
-		none: true,
-	},
-	target: {
-		android_arm64: {
-			srcs: ["keymaster/libkeymaster_portable-v29.so"],
-		},
-	},
-	compile_multilib: "64",
-	check_elf_files: false,
-	prefer: true,
-	soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-	name: "libpuresoftkeymasterdevice-v29",
-	stem: "libpuresoftkeymasterdevice-v29",
-	owner: "samsung",
-	strip: {
-		none: true,
-	},
-	target: {
-		android_arm64: {
-			srcs: ["keymaster/libpuresoftkeymasterdevice-v29.so"],
-		},
-	},
-	compile_multilib: "64",
-	check_elf_files: false,
-	prefer: true,
-	soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-	name: "libsoftkeymasterdevice-v29",
-	stem: "libsoftkeymasterdevice-v29",
-	owner: "samsung",
-	strip: {
-		none: true,
-	},
-	target: {
-		android_arm64: {
-			srcs: ["keymaster/libsoftkeymasterdevice-v29.so"],
-		},
-	},
-	compile_multilib: "64",
-	check_elf_files: false,
-	prefer: true,
-	soc_specific: true,
+    imports: [
+        "device/samsung/sdm845-common",
+        "hardware/samsung",
+    ],
 }
