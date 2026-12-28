@@ -5,6 +5,15 @@ vendor/etc/SoundBoosterParam.txt
 vendor/lib/lib_SoundBooster_ver950.so
 
 # Audio - Note 9
+vendor/etc/audconf/OPEN/Bluetooth_cal.acdb
+vendor/etc/audconf/OPEN/Codec_cal.acdb
+vendor/etc/audconf/OPEN/General_cal.acdb
+vendor/etc/audconf/OPEN/Global_cal.acdb
+vendor/etc/audconf/OPEN/Handset_cal.acdb
+vendor/etc/audconf/OPEN/Hdmi_cal.acdb
+vendor/etc/audconf/OPEN/Headset_cal.acdb
+vendor/etc/audconf/OPEN/Speaker_cal.acdb
+vendor/etc/dolby/dax-default.xml
 vendor/lib/libapex_cmn.so
 vendor/lib/libapex_utils.so
 vendor/lib/libgaya.so
@@ -16,12 +25,27 @@ vendor/lib/J12QS_libTsAe.so
 vendor/lib/J12QS_libTsAf.so
 vendor/lib/J12QS_libTsAwb.so
 vendor/lib/J12QS_libTsPdafm.so
+vendor/lib/W08QS_libTsAeFront.so
+vendor/lib/W08QS_libTsAfFront.so
+vendor/lib/W08QS_libTsAwbFront.so
 vendor/lib/camera/arcsoft_calibration.bin
+vendor/lib/camera/com.qti.sensormodule.0_imx345.bin
+vendor/lib/camera/com.qti.sensormodule.1_imx320.bin
 vendor/lib/camera/com.qti.sensormodule.3_s5k3m3.bin
+vendor/lib/camera/com.qti.sensormodule.4_imx320_full.bin
 vendor/lib/camera/components/com.samsung.node.capture_bokeh.so
 vendor/lib/camera/components/com.samsung.node.capture_fusion.so
 vendor/lib/camera/components/com.samsung.node.realtimebokeh.so
 vendor/lib/camera/components/com.samsung.node.smooth_transition.so
+vendor/lib/camera/components/com.ss.stats.aec.so
+vendor/lib/camera/components/com.ss.stats.af.so
+vendor/lib/camera/components/com.ss.stats.awb.so
+vendor/lib/camera/components/com.ss.stats.pdlib.so
+vendor/lib/camera/eebindriver.bin
+vendor/lib/camera/imx320tuned.bin
+vendor/lib/camera/imx345tuned.bin
+vendor/lib/camera/ois_fw_dom.bin
+vendor/lib/camera/ois_fw_sec.bin
 vendor/lib/camera/s5k3m3tuned.bin
 vendor/lib/libBeauty_v4.camera.samsung.so
 vendor/lib/libFacePreProcessing.camera.samsung.so
@@ -36,6 +60,9 @@ vendor/lib/liblivefocus_capture_interface.so
 vendor/lib/liblivefocus_preview_engine.so
 vendor/lib/liblivefocus_preview_interface.so
 
+# NFC
+vendor/etc/nfc/sec_s3nrn82_rfreg.bin
+
 # Sensors
 vendor/etc/sensors/config/sdm845_ak991x_0.json
 vendor/etc/sensors/config/sdm845_ak991x_1.json
@@ -45,4 +72,5 @@ vendor/etc/sensors/config/sdm845_lsm6dsm_0.json
 vendor/etc/sensors/config/sdm845_lsm6dsm_1.json
 
 # WiFi
+vendor/etc/wifi/bcmdhd_clm.blob
 vendor/etc/wifi/nvram.txt_murata_r041_b2

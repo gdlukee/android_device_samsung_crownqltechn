@@ -30,9 +30,15 @@ blob_fixups: blob_fixups_user_type = {
     (
         'vendor/lib/J12QS_libTsAe.so',
         'vendor/lib/J12QS_libTsAf.so',
-        'vendor/lib/J12QS_libTsPdafm.so',
+        'vendor/lib/W08QS_libTsAeFront.so',
+        'vendor/lib/W08QS_libTsAfFront.so',
     ): blob_fixup()
         .fix_soname(),
+    'vendor/lib/J12QS_libTsPdafm.so': blob_fixup()
+        .fix_soname()
+        .add_needed('libshim_ion.so'),
+    'vendor/lib/camera/components/com.ss.stats.pdlib.so': blob_fixup()
+        .add_needed('libshim_ion.so'),
     'vendor/lib/lib_SoundBooster_ver950.so': blob_fixup()
         .add_needed('libcompiler_rt.so'),
 }  # fmt: skip
