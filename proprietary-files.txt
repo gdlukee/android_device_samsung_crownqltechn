@@ -33,10 +33,10 @@ vendor/lib/camera/com.qti.sensormodule.0_imx345.bin
 vendor/lib/camera/com.qti.sensormodule.1_imx320.bin
 vendor/lib/camera/com.qti.sensormodule.3_s5k3m3.bin
 vendor/lib/camera/com.qti.sensormodule.4_imx320_full.bin
-vendor/lib/camera/components/com.samsung.node.capture_bokeh.so
-vendor/lib/camera/components/com.samsung.node.capture_fusion.so
-vendor/lib/camera/components/com.samsung.node.realtimebokeh.so
-vendor/lib/camera/components/com.samsung.node.smooth_transition.so
+vendor/lib/camera/components/com.samsung.node.capture_bokeh.so|86b558ff342a6f2770d9658da26c924d5e19b3be
+vendor/lib/camera/components/com.samsung.node.capture_fusion.so|6c4abe5a8455173284ea399e14bb6ae55c7dae5c
+vendor/lib/camera/components/com.samsung.node.realtimebokeh.so|26b9632e53498a624da54f45c6d9927948b9c5bb
+vendor/lib/camera/components/com.samsung.node.smooth_transition.so|736bb3f400e24be0cfc5fd5b77b22a31552c7c06
 vendor/lib/camera/components/com.ss.stats.aec.so
 vendor/lib/camera/components/com.ss.stats.af.so
 vendor/lib/camera/components/com.ss.stats.awb.so
@@ -47,18 +47,18 @@ vendor/lib/camera/imx345tuned.bin
 vendor/lib/camera/ois_fw_dom.bin
 vendor/lib/camera/ois_fw_sec.bin
 vendor/lib/camera/s5k3m3tuned.bin
-vendor/lib/libBeauty_v4.camera.samsung.so
-vendor/lib/libFacePreProcessing.camera.samsung.so
-vendor/lib/libHprFace_GAE_api.camera.samsung.so
+vendor/lib/libBeauty_v4.camera.samsung.so|8c6b33d79115bf796dcb4142cbe29db37737d8cf
+vendor/lib/libFacePreProcessing.camera.samsung.so|63fcd79fd0612c501b9b7bc9ba80e87db14efb62
+vendor/lib/libHprFace_GAE_api.camera.samsung.so|e2dad8bdf5f636391fa9c26fca84fb6429639e2f
 vendor/lib/libHpr_RecGAE_cvFeature_v1.0.camera.samsung.so
 vendor/lib/libarcsoft_stereodistancemeasure.so
-vendor/lib/libdualcapture.arcsoft.so
+vendor/lib/libdualcapture.arcsoft.so|a56e8d38213d14ba3aefc6cfb192b666175fb9f8
 vendor/lib/libdualcam_optical_zoom.so
 vendor/lib/libdualcam_refocus.so
 vendor/lib/liblivefocus_capture_engine.so
-vendor/lib/liblivefocus_capture_interface.so
+vendor/lib/liblivefocus_capture_interface.so|c7f55373be0a5e6b781e098da0cd716b3c5c3b39
 vendor/lib/liblivefocus_preview_engine.so
-vendor/lib/liblivefocus_preview_interface.so
+vendor/lib/liblivefocus_preview_interface.so|9ec082e11968731ee711a6e449b8468e3d801cd7
 
 # NFC
 vendor/etc/nfc/sec_s3nrn82_rfreg.bin
